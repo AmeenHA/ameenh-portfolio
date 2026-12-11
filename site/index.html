@@ -1047,18 +1047,18 @@ tr:last-child td { border-bottom: 0; }
     },
     {
       id: 'turbotax', tile: 'sky', co: 'Intuit', role: 'Lifecycle Marketing Co-op', dates: 'May–Aug 2023', title: 'TurboTax Case Study', nextName: 'TurboTax',
-      head: 'Boosted TurboTax filings 12% with a 9-segment win-back journey',
+      head: 'Boosted late-season TurboTax filings 12% with a 9-segment win-back journey',
       line: 'Redesigned the email and in-app journey that brings lapsed filers back, with Gen Z as the priority.',
-      big: ['+12%', 'TurboTax filings'],
-      metrics: [['+12%', 'filings'], ['+18%', 'CTR'], ['87%', 'Gen Z retention']],
+      big: ['+12%', 'late-season filings'],
+      metrics: [['+12%', 'late-season filings'], ['+18%', 'CTR'], ['87%', 'Gen Z retention']],
       tools: ['Twilio Segment', 'Figma', 'Adobe Workfront', 'Miro'],
       results: [
-        { v: '+12%', l: 'filings', todo: 'add when and how this was measured (co-op ran May–Aug, outside tax season)' },
+        { v: '+12%', l: 'late-season filings, year over year' },
         { v: '+18%', l: 'click-through rate' },
         { v: '87%', l: 'Gen Z retention (highest of any segment)' },
         { v: '81%', l: 'average retention of filers from the previous year' }
       ],
-      problem: '<p>TurboTax leads Canadian tax software, but its core users skew millennial and older. Newer tools like Wealthsimple Tax were winning younger filers, and the existing win-back emails were the same for everyone.</p>',
+      problem: '<p>TurboTax leads Canadian tax software, but its core users skew millennial and older. Newer tools like Wealthsimple Tax were winning younger filers, and the existing win-back emails were the same for everyone. My journey targeted the filers who miss the April 30 deadline and file over the summer.</p>',
       did: [
         { h: 'Split the base into 9 segments', html:
           '<p>Using Twilio Segment, I grouped lapsed and returning filers by age, time since last login, location and product tier (DIY, Assist, Full Service). Each segment changed what a message said and how it said it: imagery, tone, call to action and notification title.</p>' },
@@ -1090,7 +1090,7 @@ tr:last-child td { border-bottom: 0; }
           '<p>I set up a Plan-Do-Check-Act loop:</p>' +
           steps([['Plan', 'Decide tests, volumes, regions and goals.'], ['Do', 'Ship creative to printers, set up landing pages and tracking, filter target postal codes.'], ['Check', 'Build dashboards and report on each hypothesis.'], ['Act', "Feed the winners into next month's tests."]]) },
         { h: 'Ran 40+ A/B tests across creative, audience and offer', html:
-          '<p>A few examples:</p><ul><li>$130 off vs. 7 free meals</li><li>Regular discount vs. free tote bag</li><li>11 free meals over 5 boxes vs. over 6 boxes</li><li>Postcard codes vs. scratch-off voucher codes</li><li>Simple code (DEC2022) vs. random code (3XV 8B5)</li><li>Sustainability messaging in BC vs. Ontario</li></ul>' + TB('add one test that lost and what it taught you. A miss makes the wins more believable.') },
+          '<p>A few examples:</p><ul><li>$130 off vs. 7 free meals</li><li>Regular discount vs. free tote bag</li><li>11 free meals over 5 boxes vs. over 6 boxes</li><li>Postcard codes vs. scratch-off voucher codes</li><li>Simple code (DEC2022) vs. random code (3XV 8B5)</li><li>Sustainability messaging in BC vs. Ontario</li></ul>' },
         { h: 'Targeted the right postal codes', html:
           "<p>I ranked all 68 Environics customer segments by conversion rate and lifetime value, then mapped a segment to each of Canada Post's 800k postal codes. That let us stop mailing segments that didn't pay back.</p>" },
         { h: 'Forecast results in a week', html:
