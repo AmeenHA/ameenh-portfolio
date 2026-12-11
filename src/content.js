@@ -336,12 +336,20 @@
   }
 
   // Add a certification: { name, issuer, logo: an ISSUERS key, status: 'complete' | 'progress' }
-  var ISSUERS = { hubspot: { name: 'HubSpot Academy', icon: 'hubspot' } };
+  var ISSUERS = {
+    hubspot: { name: 'HubSpot Academy', icon: 'hubspot' },
+    google: { name: 'Google Analytics Academy', icon: 'googleanalytics' }
+  };
   var CERTS = [
     { name: 'Inbound Marketing', issuer: 'hubspot', status: 'complete' },
     { name: 'Inbound', issuer: 'hubspot', status: 'complete' },
     { name: 'Digital Marketing', issuer: 'hubspot', status: 'complete' },
-    { name: 'Inbound Optimization', issuer: 'hubspot', status: 'progress' }
+    { name: 'Inbound Optimization', issuer: 'hubspot', status: 'complete' },
+    { name: 'Answer Engine Optimization', issuer: 'hubspot', status: 'complete' },
+    { name: 'Social Media I', issuer: 'hubspot', status: 'complete' },
+    { name: 'Social Media II', issuer: 'hubspot', status: 'complete' },
+    { name: 'Email Marketing', issuer: 'hubspot', status: 'complete' },
+    { name: 'Google Analytics', issuer: 'google', status: 'complete' }
   ];
   function certTile(c) {
     var is = ISSUERS[c.issuer], ic = ICONS[is.icon];
