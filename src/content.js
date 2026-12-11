@@ -12,14 +12,14 @@
   var WORK = [
     {
       id: 'bobabud', tile: 'violet', co: 'BobaBud', role: 'Marketing & Operations Lead', dates: 'Nov 2024–Present', title: 'BobaBud Case Study',
-      head: 'Took a boba tea machine from idea to beta, with zero marketing budget',
+      head: 'Took a boba tea machine from prototype to beta, with zero marketing budget',
       line: 'Built marketing, revenue ops and compliance from scratch at a pre-launch hardware startup.',
       big: ['23%', 'waitlist conversion'],
       metrics: [['23%', 'waitlist conversion (up from 16%)'], ['11%', 'beta close rate']],
       tools: ['Framer', 'MailerLite', 'Apollo', 'Google Analytics'],
       results: [
-        { v: '23%', l: 'waitlist conversion (up from 16%)' },
-        { v: '11%', l: 'beta close rate' },
+        { v: '23%', l: 'waitlist conversion (up from 16%)', todo: 'say 23% of what, e.g. "of landing page visitors joined the waitlist"' },
+        { v: '11%', l: 'beta close rate', todo: 'say 11% of what, e.g. "of showcased locations signed on for beta"' },
         { v: '17', l: 'A/B tests' },
         { v: '3,200+', l: 'website visitors' }
       ],
@@ -48,7 +48,7 @@
       metrics: [['+12%', 'filings'], ['+18%', 'CTR'], ['87%', 'Gen Z retention']],
       tools: ['Twilio Segment', 'Figma', 'Adobe Workfront', 'Miro'],
       results: [
-        { v: '+12%', l: 'filings' },
+        { v: '+12%', l: 'filings', todo: 'add when and how this was measured (co-op ran May–Aug, outside tax season)' },
         { v: '+18%', l: 'click-through rate' },
         { v: '87%', l: 'Gen Z retention (highest of any segment)' },
         { v: '81%', l: 'average retention of filers from the previous year' }
@@ -77,7 +77,7 @@
         { v: '0.18% → 0.25%', l: 'conversion rate' },
         { v: '34k+', l: 'conversions' },
         { v: '40+', l: 'A/B tests' },
-        { v: '97%', l: 'forecast accuracy, 7 days after launch' }
+        { v: '97%', l: 'accuracy forecasting 30-, 60- and 90-day conversions, 7 days after launch' }
       ],
       problem: "<p>HelloFresh boomed during lockdown. Afterwards, conversion rates were falling and competitors were moving in. Direct mail was the company's biggest conversion channel in Canada, and two months into my contract my manager left. I ran the channel on my own from then on.</p>",
       did: [
@@ -85,7 +85,7 @@
           '<p>I set up a Plan-Do-Check-Act loop:</p>' +
           steps([['Plan', 'Decide tests, volumes, regions and goals.'], ['Do', 'Ship creative to printers, set up landing pages and tracking, filter target postal codes.'], ['Check', 'Build dashboards and report on each hypothesis.'], ['Act', "Feed the winners into next month's tests."]]) },
         { h: 'Ran 40+ A/B tests across creative, audience and offer', html:
-          '<p>A few examples:</p><ul><li>$130 off vs. 7 free meals</li><li>Regular discount vs. free tote bag</li><li>11 free meals over 5 boxes vs. over 6 boxes</li><li>Postcard codes vs. scratch-off voucher codes</li><li>Simple code (DEC2022) vs. random code (3XV 8B5)</li><li>Sustainability messaging in BC vs. Ontario</li></ul>' },
+          '<p>A few examples:</p><ul><li>$130 off vs. 7 free meals</li><li>Regular discount vs. free tote bag</li><li>11 free meals over 5 boxes vs. over 6 boxes</li><li>Postcard codes vs. scratch-off voucher codes</li><li>Simple code (DEC2022) vs. random code (3XV 8B5)</li><li>Sustainability messaging in BC vs. Ontario</li></ul>' + TB('add one test that lost and what it taught you. A miss makes the wins more believable.') },
         { h: 'Targeted the right postal codes', html:
           "<p>I ranked all 68 Environics customer segments by conversion rate and lifetime value, then mapped a segment to each of Canada Post's 800k postal codes. That let us stop mailing segments that didn't pay back.</p>" },
         { h: 'Forecast results in a week', html:
@@ -127,12 +127,12 @@
       head: 'Hit 103% of enrollment target using email alone',
       line: 'Replaced one-size-fits-all newsletters with segmented, persona-based campaigns for 18 education programs.',
       big: ['103%', 'of enrollment target'],
-      metrics: [['103%', 'of enrollment target'], ['+23%', 'conversions'], ['4', 'private schools closed']],
+      metrics: [['103%', 'of enrollment target'], ['+23%', 'conversions'], ['4', 'private school deals closed']],
       tools: ['HubSpot', 'Canva', 'Excel'],
       results: [
         { v: '103%', l: 'of enrollment target' },
         { v: '+23%', l: 'conversions' },
-        { v: '4', l: 'private schools closed' },
+        { v: '4', l: 'private school deals closed' },
         { v: '32', l: 'A/B tests' }
       ],
       problem: '<p>ExplorerHop licenses financial literacy and skills programs to Canadian schools, with some programs sold directly to families. Its catalog was growing, but marketing was one generic newsletter to past customers and one generic cold email to scraped school contacts. The budget was close to zero, so email was my only channel.</p>',
@@ -170,7 +170,7 @@
         { h: 'Turned interviews into launch momentum', html:
           '<p>I reused the relationships from the interviews to drive traffic to one waitlist:</p><ul><li><strong>Endorsements:</strong> 6 MPs publicly endorsed the app, and their referrals led to more.</li><li><strong>Beta partners:</strong> 8 local organizations committed to joining early.</li><li><strong>Campus ambassadors:</strong> student reps at 5 universities.</li></ul>' }
       ],
-      learned: '<p class="learned">' + "Interviews surfaced a risk no internal brainstorm would have. Lawmakers worried the app would set expectations of a reply to every message, which threatened the product's core promise." + '</p>',
+      learned: '<p class="learned">' + "Interviews surfaced a risk no internal brainstorm would have. Lawmakers worried the app would set expectations of a reply to every message, which threatened the product's core promise." + '</p>' + TB('add what the team changed because of this, e.g. how replies were set up or explained to users.'),
       allTools: ['Excel', 'PowerPoint', 'Brevo', 'Canva']
     },
     {
@@ -209,7 +209,7 @@
         { h: 'Why I designed it', html: '<p>' + "Families juggle a screen-time app, a location app, a chore chart and a shared calendar, and none of them talk to each other. I wanted to see what one calm app could look like if it brought all four together, with controls parents trust and a version kids don't resent opening." + '</p>' },
         { h: 'Two user flows', html: '<p>Parents and kids get separate flows. Parents have admin controls; kids see the same features with less control.</p>' + VIS('user flow diagram') },
         { h: 'Main features', html: '<ul><li><strong>Screen time:</strong> app limits, category breakdowns and usage trends per child.</li><li><strong>Location:</strong> where family members are, without heavy surveillance.</li><li><strong>Tasks:</strong> routines as shared agreements, with status and a visible sense of completion.</li><li><strong>Calendar:</strong> everyone\'s commitments on one daily schedule.</li></ul>' },
-        { h: 'Competitive research', html: '<p>I compared 7 apps on rating, downloads, pricing and features, and weighed what insight parents want against the privacy and autonomy kids want.</p>' +
+        { h: 'Market and positioning research', html: '<p>I compared 7 apps on rating, downloads, pricing and features to find the gap: screen-time apps don\'t coordinate the family, and family organizers don\'t manage screens. I also weighed what insight parents want against the privacy and autonomy kids want.</p>' +
           '<div class="table-wrap"><table><thead><tr><th>App</th><th>Rating</th><th>Downloads</th><th>Pricing</th><th>Key features</th></tr></thead><tbody>' +
           [['KahfGuard', '4.9', '1M+', '$48/yr (1 device) · $120/yr (unlimited)', 'App/screen control'],
            ['Qustodio', '3.4', '5M+', '$86/yr (Basic) · $160/yr (Complete)', 'App/screen control, location, call/SMS monitoring'],
@@ -341,6 +341,7 @@
     google: { name: 'Google Analytics Academy', icon: 'googleanalytics' }
   };
   var CERTS = [
+    { name: 'Google Analytics', issuer: 'google', status: 'complete' },
     { name: 'Inbound Marketing', issuer: 'hubspot', status: 'complete' },
     { name: 'Inbound', issuer: 'hubspot', status: 'complete' },
     { name: 'Digital Marketing', issuer: 'hubspot', status: 'complete' },
@@ -348,8 +349,7 @@
     { name: 'Answer Engine Optimization', issuer: 'hubspot', status: 'complete' },
     { name: 'Social Media I', issuer: 'hubspot', status: 'complete' },
     { name: 'Social Media II', issuer: 'hubspot', status: 'complete' },
-    { name: 'Email Marketing', issuer: 'hubspot', status: 'complete' },
-    { name: 'Google Analytics', issuer: 'google', status: 'complete' }
+    { name: 'Email Marketing', issuer: 'hubspot', status: 'complete' }
   ];
   function certTile(c) {
     var is = ISSUERS[c.issuer], ic = ICONS[is.icon];
@@ -372,7 +372,7 @@
         '<a class="ah-btn ah-btn--secondary" href="#contact"><span data-icon="mail"></span>Email me</a></div>' +
       '</div></section>' +
       '<div class="stats" aria-label="Highlights">' +
-        '<div class="ah-stat"><div class="ah-stat__label"><span>Roles since 2020</span></div><div class="ah-stat__value">7</div></div>' +
+        '<div class="ah-stat"><div class="ah-stat__label"><span>Industries, B2B and B2C</span></div><div class="ah-stat__value">7</div></div>' +
         '<div class="ah-stat ah-stat--sun"><div class="ah-stat__label"><span>A/B tests run</span></div><div class="ah-stat__value">100+</div></div>' +
         '<div class="ah-stat"><div class="ah-stat__label"><span>Conversions driven at HelloFresh alone</span></div><div class="ah-stat__value">34k+</div></div>' +
       '</div>' +

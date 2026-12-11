@@ -396,7 +396,7 @@
     return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
   }).join('') + '</div>';
   addTo(PROJECTS, 'family-app', 'Main features', V.famScreens);
-  addTo(PROJECTS, 'family-app', 'Competitive research', '', function (h) { return h + V.famGrid; });
+  addTo(PROJECTS, 'family-app', 'Market and positioning research', '', function (h) { return h + V.famGrid; });
   addTo(PROJECTS, 'habit-app', 'Design principles', V.habitDemo);
   V.habScreens = '<div class="screens screens--flat">' + [['habToday', 'Today', 'Today view with a habit completion bar at 5 of 10 and habits listed between the day\'s prayer times'], ['habWeek', 'Week', 'Week view with a row of check boxes per habit for Monday to Sunday'], ['habMonth', 'Month', 'Month view with each habit as a calendar of dots, completed days filled in'], ['habStats', 'Stats', 'Analytics screen with a 56% task completion rate and a daily bar chart for the last 7 days']].map(function (s) {
     return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
