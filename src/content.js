@@ -317,7 +317,7 @@
   };
 
   function workCard(w) {
-    return '<a class="work" href="#' + w.id + '" aria-label="' + w.co + ' case study: ' + w.head + '">' +
+    return '<a class="work" id="w-' + w.id + '" href="#' + w.id + '" aria-label="' + w.co + ' case study: ' + w.head + '">' +
       '<div class="work__tile tile-' + w.tile + '"><div><div class="work__co">' + w.co + '</div><div class="work__dates">' + w.dates + '</div></div>' +
       '<div class="work__big">' + w.big[0] + '<small>' + w.big[1] + '</small></div></div>' +
       '<div class="work__body"><p class="work__role">' + w.role + '</p>' +
@@ -377,7 +377,10 @@
         '<div class="ah-stat"><div class="ah-stat__label"><span>Conversions driven at HelloFresh alone</span></div><div class="ah-stat__value">34k+</div></div>' +
       '</div>' +
       '<section class="ah-card" aria-label="Companies I\'ve worked with" style="padding:0"><div class="logos">' +
-        ['BobaBud', 'Intuit', 'HelloFresh', 'Ricoh', 'ExplorerHop', 'Rippel', 'GoFleet'].map(function (n) { return '<img class="logo logo--' + n.toLowerCase() + '" src="' + BRAND[n] + '" alt="' + n + '">'; }).join('') +
+        ['BobaBud', 'Intuit', 'HelloFresh', 'Ricoh', 'ExplorerHop', 'Rippel', 'GoFleet'].map(function (n) {
+          var w = WORK.filter(function (x) { return x.co === n; })[0];
+          return '<a class="logo-link" href="#work" data-jump="w-' + w.id + '" aria-label="Jump to ' + n + ' experience"><img class="logo logo--' + n.toLowerCase() + '" src="' + BRAND[n] + '" alt="' + n + '"></a>';
+        }).join('') +
       '</div></section>' +
       '<section class="ah-panel" id="work" aria-labelledby="work-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="work-h">Work</h2></div>' +
         '<div class="work-list">' + WORK.map(workCard).join('') + '</div></section>' +
@@ -467,6 +470,17 @@
     }
   }
   document.addEventListener('click', function (e) {
+    var j = e.target.closest && e.target.closest('a[data-jump]');
+    if (j) {
+      var card = document.getElementById(j.getAttribute('data-jump'));
+      if (!card) return;
+      e.preventDefault();
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      card.classList.remove('work--flash'); void card.offsetWidth; card.classList.add('work--flash');
+      setTimeout(function () { card.classList.remove('work--flash'); }, 1800);
+      return;
+    }
     var a = e.target.closest && e.target.closest('a[href="#contact"]');
     if (!a) return;
     e.preventDefault();

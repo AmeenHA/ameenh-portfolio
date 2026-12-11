@@ -80,6 +80,13 @@ body { background: var(--page); color: var(--ink); }
 .logos { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; align-items: center; padding: 24px 32px; }
 .logos { padding: 28px 32px; gap: 24px 44px; justify-content: center; }
 .logo { display: block; height: 26px; width: auto; max-width: 100%; opacity: .85; }
+.logo-link { display: block; border-radius: 8px; transition: transform .15s ease; }
+.logo-link .logo { transition: opacity .15s ease; }
+.logo-link:hover { transform: translateY(-2px); }
+.logo-link:hover .logo { opacity: 1; }
+.logo-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+@keyframes work-flash { 0%, 55% { box-shadow: 0 0 0 3px var(--ink); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.work--flash { animation: work-flash 1.8s ease-out; }
 .logo--hellofresh { height: 34px; } .logo--explorerhop { height: 64px; margin-block: -12px; } .logo--rippel { height: 30px; } .logo--intuit { height: 22px; } .logo--ricoh { height: 20px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: brightness(1.6); opacity: .9; } }
 :root[data-theme="dark"] .logo { filter: brightness(1.6); opacity: .9; }
