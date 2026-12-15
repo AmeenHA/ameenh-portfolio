@@ -219,6 +219,28 @@
       allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
     },
     {
+      id: 'tajdid', tint: 'moss-tint', name: 'Tajdid', tag: 'Product & Brand Strategy', tags: ['Product Strategy', 'Branding', 'UI Design', 'Pre-launch'], title: 'Tajdid',
+      oneLiner: 'An Islamic habit app with no streaks, built around Salah',
+      head: 'Tajdid: an Islamic habit app where coming back is easier than quitting',
+      line: 'My own app. I came up with the idea, built the brand and positioning, planned the launch and designed every screen.',
+      art: 'tajdid',
+      sections: [
+        { h: 'The idea', html: '<p>' + "Tajdid means revival in Arabic. The name comes from a verse about change starting within: “Allah will not change the condition of a people until they change what is within themselves” (Ra’d 13:11)." + '</p>' +
+          '<p>' + "Many young Muslims want to grow in their deen but keep starting and stopping their habits. Streak-based apps make them quit the moment they break a chain, and generic habit trackers don’t know when Asr is or when the white days fall. Tajdid fixes both." + '</p>' +
+          '<ul><li><strong>Mission:</strong> help Muslims build lasting habits through small, consistent deeds, and make returning always easier than quitting.</li><li><strong>Vision:</strong> a generation of Muslims whose faith grows steadily, one small deed at a time.</li></ul>' },
+        { h: 'Who it’s for', html: '<p>I built three personas to decide what the app does and how it talks.</p>' },
+        { h: 'Positioning', html: '<p>' + "My biggest decision was removing streaks, points and leaderboards entirely. Gamifying worship invites guilt and showing off, and no other habit app can credibly claim to have left them out. Four layers stack into one position:" + '</p>' +
+          steps([['Market', 'Who it’s for: the habit app for Muslims.'], ['Values', 'What it stands for: sincere growth, no gamification.'], ['Benefit', 'What you get: a habit you can always come back to.'], ['Proof', 'Why to believe it: Salah-centred days and Hijri habits.']]) +
+          '<p><strong>Tagline:</strong> “Habit-stacking for Muslims.” <strong>Promise:</strong> “Consistency in your deen, without the guilt.”</p>' },
+        { h: 'Brand voice', html: '<p>A friend who’s on the same journey, not a coach yelling from the sidelines. The audience already feels guilty, so Tajdid never uses loss, shame or spiritual pressure.</p>' },
+        { h: 'Getting started', html: '<p>New users set their location, choose how prayer times are calculated, pick a few starter habits and set reminders. Salah is already on the list, so day one is never empty.</p>' },
+        { h: 'Built around Salah', html: '<ul><li><strong>Salah-centred day:</strong> your day is a timeline that flows around the five prayers.</li><li><strong>Habits timed to prayers:</strong> schedule a habit for “10 minutes after Fajr” and it moves with the prayer times.</li><li><strong>Hijri habits:</strong> habits that follow the moon, like fasting the white days.</li></ul>' },
+        { h: 'Tracking what you’ve built', html: '<p>' + "Tajdid shows what you’ve done, not what you’ve missed. Completion rates, dot grids and trends replace streaks, paused days don’t count against you, and gentle insights point out patterns, like which prayer is hardest to keep." + '</p>' },
+        { h: 'Go-to-market plan', html: '<p>The pre-launch goal is to validate the messaging and build a founding community that becomes Tajdid’s first reviews.</p>' }
+      ],
+      allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
+    },
+    {
       id: 'family-app', tint: 'lilac-tint', name: 'Family Ecosystem App', tag: 'UI Design', tags: ['UI Design', 'Concept'], title: 'Family Ecosystem App',
       oneLiner: "One calm app for a family's screen time, locations, tasks and calendar",
       head: 'A family operating system for time, location, tasks and calendars',
@@ -243,21 +265,6 @@
       ],
       allTools: ['Figma', 'Google Stitch', 'Claude Design']
     },
-    {
-      id: 'habit-app', tint: 'moss-tint', name: 'Habit Building App', tag: 'UI Design', tags: ['UI Design', 'Concept'], title: 'Habit Building App',
-      oneLiner: 'A habit tracker built around 1-tap logging and better stats',
-      head: 'A habit tracker built around 1-tap logging and better stats',
-      line: 'I designed this for myself. No app I tried offered the detail or the charts I wanted.',
-      art: 'dots',
-      sections: [
-        { h: 'Design principles', html: '<ul><li><strong>Log in 1–2 taps.</strong> Marking a habit done takes 2 taps from the home screen, or 1 from the widget. </li>' +
-          '<li><strong>Toggles, not menus.</strong> Switching tabs, views, habits and timeframes uses toggles, so there are no dropdowns to dig through.</li>' +
-          '<li><strong>Stats you can read at a glance.</strong> Dot grids, bar and line charts, and calendar heat maps show progress in detail without overwhelming.</li></ul>' },
-        { h: 'Main features', html: '<ul><li><strong>Habits:</strong> switch between daily, weekly and monthly views.</li><li><strong>Stats:</strong> every habit\'s history in one place, broken down by habit and timeframe.</li></ul>' },
-        { h: "What I'd do next", html: '<p>' + "Test the widget flow with 5 people to see whether one-tap logging holds up outside my own habits, then add optional reminders." + '</p>' }
-      ],
-      allTools: ['Figma', 'Google Stitch']
-    }
   ];
 
   var ART = {

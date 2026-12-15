@@ -335,14 +335,6 @@
   V.famMedia = VIS('3–4 key screens from Figma (e.g. parent home, screen time, tasks, calendar).');
 
   /* Habit app */
-  V.habitDemo = fig('Try it: tap a dot to log a day',
-    '<div class="hb" data-hb>' +
-      '<div class="hb__bar"><div class="hb__seg" role="group" aria-label="Habit">' + ['Read', 'Workout', 'Water'].map(function (h, i) { return '<button type="button" data-hb-habit="' + i + '" aria-pressed="' + (i === 0) + '">' + h + '</button>'; }).join('') + '</div>' +
-      '<div class="hb__seg" role="group" aria-label="Timeframe">' + [['Week', 7], ['Month', 28], ['Quarter', 84]].map(function (t, i) { return '<button type="button" data-hb-range="' + t[1] + '" aria-pressed="' + (i === 1) + '">' + t[0] + '</button>'; }).join('') + '</div></div>' +
-      '<div class="hb__grid" data-hb-grid></div>' +
-      '<div class="hb__stats"><span><b data-hb-done>0</b> days done</span><span><b data-hb-rate>0%</b> completion</span><span><b data-hb-streak>0</b> day current streak</span></div>' +
-    '</div>', 'Sample data. Toggles switch habit and timeframe without a menu, and one tap logs a day, the same rules as the app.');
-  V.habitMedia = VIS('screens from Figma: home, widget and stats.');
 
   /* Marifah */
   ART.marifah = '<img src="' + BRAND.mfHero + '" alt="">';
@@ -373,6 +365,37 @@
   V.mfModes = mfScreens([['mfScroll', 'Scroll', 'Scroll mode showing a chapter on envy as headed sections of short text'],
     ['mfSwipe', 'Swipe', 'Swipe mode showing one idea about envy on a pink card with arrows to move between cards'],
     ['mfListen', 'Listen', 'Listen mode with the book cover, chapter progress, playback speed and play controls']], 'screens--3');
+
+  /* Tajdid */
+  ART.tajdid = '<img src="' + BRAND.tjHero + '" alt="">';
+  V.tjPersonas = '<div class="tjp">' + [
+    ['Yusuf', 'The Restarter', 'Primary', '24, junior analyst', 'Has started the same habits many times. Streak apps make him quit the moment he breaks a chain.', 'I’m good for a week, then I miss one day and the whole thing collapses.'],
+    ['Amina', 'The Intentional Builder', 'Secondary', '28, pharmacist', 'Tracks Hijri dates and prayer-relative timings by hand, across three apps.', 'I want my habits to fit around salah, not compete with my calendar.'],
+    ['Hamza', 'The Sincere Seeker', 'Tertiary', '20, university student', 'Points, badges and leaderboards make worship feel like a game, and he worries about showing off.', 'I don’t want an app that makes me feel like I’m grinding XP for my prayers.']].map(function (p) {
+      return '<div class="tjp__card"><span class="tjp__tag">' + p[2] + '</span><span class="tjp__name">' + p[0] + ', “' + p[1] + '”</span><span class="tjp__meta">' + p[3] + '</span><p class="tjp__pain">' + p[4] + '</p><p class="tjp__quote">“' + p[5] + '”</p></div>';
+    }).join('') + '</div>';
+  V.tjVoice = fig('We are, we are not',
+    '<div class="mfv">' + [['Warm', 'Inviting, not commanding', '“Try starting with one.”', '“Start now.”'],
+      ['Hopeful', 'Celebrates the small', '“Two days of Duha this week. That counts.”', '“You only did 2/7.”'],
+      ['Relatable', 'Honest about struggle', '“Fajr is hard for everyone.”', '“Still missing Fajr?”'],
+      ['Encouraging', 'Points to the journey', '“Look how far you’ve come.”', '“Don’t lose your progress.”']].map(function (r) {
+      return '<div class="mfv__row"><span class="mfv__we"><b>' + r[0] + '</b><small>' + r[1] + '</small></span><span class="mfv__say">' + r[2] + '<s class="tjv__not">' + r[3] + '</s></span></div>';
+    }).join('') + '</div>', 'Words to lean into: journey, return, small, steady, together. Words to avoid: streak, fail, accountable, grind.');
+  V.tjOnb = mfScreens([['tjWelcome', 'Welcome', 'Tajdid welcome screen with a dot grid and the line Small deeds, done consistently, no streaks, no pressure'],
+    ['tjPrayer', 'Prayer times', 'Onboarding step to choose a prayer-time calculation method and Asr time, with a preview of the five prayer times'],
+    ['tjStarter', 'Starter habits', 'Onboarding step to pick starter habits such as morning adhkar and reading Quran, with the five daily prayers already included']], 'screens--3');
+  V.tjSalah = mfScreens([['tjDay', 'Your day', 'Day timeline with prayers and habits in order, showing Fajr prayed, Dhuhr prayed late and Asr next in 32 minutes'],
+    ['tjAdd', 'New habit', 'New habit screen with a habit set for 10 minutes after Fajr, using an Around salah timing option'],
+    ['tjMonth', 'Month', 'Month view with a calendar of dots for each habit, showing done, partly done, missed and paused days']], 'screens--3');
+  V.tjTrack = mfScreens([['tjStats', 'Stats', 'Stats screen showing 80% completed this week and an insight that Fajr is the hardest prayer, kept on time 52% of days'],
+    ['tjDetail', 'Habit detail', 'Habit detail for Read 2 pages of Quran, 83% completed in October with a dot grid and a pause option'],
+    ['tjWeek', 'Week', 'Week view showing 48% completed so far with tap-to-log circles for each habit']], 'screens--3');
+  V.tjGtm = fig('Pre-launch plan',
+    '<div class="tjg"><div class="tjg__goal"><b>500</b><span>waitlist signups by launch</span></div>' +
+    '<div class="tjg__flow">' + ['Instagram', 'Landing page', 'Waitlist form'].map(function (x) { return '<span class="step">' + x + '</span>'; }).join('<span class="flow__arrow" data-icon="arrow-right" data-size="16" aria-hidden="true"></span>') + '</div>' +
+    '<div class="tjg__phases"><div><span class="tjg__when">Days 1–30</span><b>Discipline</b><span>“Ramadan keeps you disciplined for 1 month. This app keeps you for the other 11.”</span></div>' +
+    '<div><span class="tjg__when">Days 31–60</span><b>Grow in your deen</b><span>Feature stories: Salah-centred days, Hijri habits, habits timed to prayers.</span></div></div></div>',
+    'Content follows an 80/20 rule: at least 80% educational and inspirational posts, at most 20% about the product.');
 
   /* Attach visuals to sections */
   var addTo = function (list, id, heading, html, replaceFn) {
@@ -411,11 +434,12 @@
   }).join('') + '</div>';
   addTo(PROJECTS, 'family-app', 'Main features', V.famScreens);
   addTo(PROJECTS, 'family-app', 'Market and positioning research', '', function (h) { return h + V.famGrid; });
-  addTo(PROJECTS, 'habit-app', 'Design principles', V.habitDemo);
-  V.habScreens = '<div class="screens screens--flat">' + [['habToday', 'Today', 'Today view with a habit completion bar at 5 of 10 and habits listed between the day\'s prayer times'], ['habWeek', 'Week', 'Week view with a row of check boxes per habit for Monday to Sunday'], ['habMonth', 'Month', 'Month view with each habit as a calendar of dots, completed days filled in'], ['habStats', 'Stats', 'Analytics screen with a 56% task completion rate and a daily bar chart for the last 7 days']].map(function (s) {
-    return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
-  }).join('') + '</div>';
-  addTo(PROJECTS, 'habit-app', 'Main features', V.habScreens);
+  addTo(PROJECTS, 'tajdid', 'Who it\u2019s for', V.tjPersonas);
+  addTo(PROJECTS, 'tajdid', 'Brand voice', V.tjVoice);
+  addTo(PROJECTS, 'tajdid', 'Getting started', V.tjOnb);
+  addTo(PROJECTS, 'tajdid', 'Built around Salah', V.tjSalah);
+  addTo(PROJECTS, 'tajdid', 'Tracking what you\u2019ve built', V.tjTrack);
+  addTo(PROJECTS, 'tajdid', 'Go-to-market plan', V.tjGtm);
   addTo(PROJECTS, 'marifah', 'Sizing the market', V.mfMarket);
   addTo(PROJECTS, 'marifah', 'Positioning and messaging', V.mfMessages);
   addTo(PROJECTS, 'marifah', 'Designing the app', V.mfTabs);
