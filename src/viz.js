@@ -344,21 +344,37 @@
     '</div>', 'Sample data. Toggles switch habit and timeframe without a menu, and one tap logs a day, the same rules as the app.');
   V.habitMedia = VIS('screens from Figma: home, widget and stats.');
 
-  /* Kalima Clash */
-  var kcRound = function (title, key, alts) {
-    return '<div class="kc__round"><span class="viz__title">' + title + '</span><div class="kc__grid">' + alts.map(function (a, i) {
-      return '<img src="' + BRAND[key + i] + '" alt="' + title + ' concept: ' + a + '" loading="lazy">';
-    }).join('') + '</div></div>';
+  /* Marifah */
+  ART.marifah = '<img src="' + BRAND.mfHero + '" alt="">';
+  var mfScreens = function (list, cls) {
+    return '<div class="screens screens--flat' + (cls ? ' ' + cls : '') + '">' + list.map(function (s) {
+      return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
+    }).join('') + '</div>';
   };
-  V.kcGallery = '<div class="kc">' +
-    kcRound('Round 1: concept directions', 'kc1_', ['Bold geometric box in blue, green, orange and gold', 'White tin with a pastel and gold geometric pattern', 'Bright green box with yellow type and sample word cards', 'Dark plum box with a star pattern and a mosque stamp', 'Navy box with a gold and maroon geometric medallion', 'Navy box with a subtle star pattern and gold type']) +
-    kcRound('Round 2: sleek and minimal, with geometric patterns', 'kc2_', ['Navy box with a faint star pattern and gold KLASH', 'Plum box with a geometric pattern, a mosque stamp and coral KLASH', 'Blue box with a star pattern, serif type and a gold geometric medallion']) +
-    '<div class="kc__round"><span class="viz__title">Final: the production design</span><div class="kc__final">' +
-      ['Two finished cards held in hand, Taqwa and Ramadan, each with five forbidden words', 'Final box front: navy with a gold geometric medallion and a gold base band', 'Box and two cards laid flat from above', 'Box back with how-to-play steps and game stats', 'A full deck of cards stacked'].map(function (a, i) {
-        return '<img' + (i === 0 ? ' class="kc__hero"' : '') + ' src="' + BRAND['kcf_' + i] + '" alt="Final design: ' + a + '" loading="lazy">';
-      }).join('') + '</div></div>' +
-    '<div class="kc__round"><span class="viz__title">Final: print dieline</span><div class="kc__die"><img src="' + BRAND.kcDie + '" alt="Flat print dieline of the box showing the front, back with how-to-play, two spines, the lid and the gold base panels" loading="lazy"></div></div>' +
-    '</div>';
+  V.mfMarket = fig('From 11 million Muslims to 27,500 likely subscribers',
+    bars([['Muslims in 4 countries', 100, '11M'], ['Aged 20 to 40 (25%)', 64, '2.75M'], ['Audiobook fans (50%)', 46, '1.4M'], ['Willing to pay (2%)', 16, '27,500', true]], 100, 'moss') +
+    '<div class="mfm"><span class="mfm__lbl">Yearly revenue at</span>' + [['$40/yr', '$1.1M'], ['$50/yr', '$1.4M'], ['$60/yr', '$1.65M']].map(function (r) { return '<span class="mfm__chip"><b>' + r[1] + '</b>' + r[0] + '</span>'; }).join('') + '</div>',
+    'My estimates for Canada, the US, the UK and Australia. Bars are not to scale.');
+  V.mfMessages = '<div class="table-wrap"><table><thead><tr><th>Message</th><th>How we say it</th><th>For people who…</th></tr></thead><tbody>' +
+    [['Accessible', '1,400 years of Islamic literature, in your pocket', 'find Islamic books hard to get or costly'],
+     ['Many modes', 'Learn by listening or by reading? Choose your mode.', 'prefer reading, or prefer listening'],
+     ['Daily habit', 'The best of Islamic books, 20 minutes a day', 'want a daily learning habit']].map(function (r) {
+      return '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+    }).join('') + '</tbody></table></div>' +
+    fig('Brand voice',
+      '<div class="mfv">' + [['Warm, like a friend a bit further along', 'not preachy', '“Got 20 minutes? Here’s what Ibn al-Qayyim says about worry.”'],
+        ['Humble, a starting point', 'not the authority on Islam', '“Loved this? Here’s the full book.”'],
+        ['Encouraging', 'not guilt-driven', '“Welcome back. Pick up where you left off.”'],
+        ['Clear, plain English', 'not academic', '“Tawakkul: trusting Allah after doing your part.”']].map(function (r) {
+        return '<div class="mfv__row"><span class="mfv__we"><b>' + r[0] + '</b><small>' + r[1] + '</small></span><span class="mfv__say">' + r[2] + '</span></div>';
+      }).join('') + '</div>');
+  V.mfTabs = mfScreens([['mfHome', 'Home', 'Home screen with a Continue reading card, a 30-day dot grid showing 22 of 30 days read, and a minutes-per-day chart'],
+    ['mfCatalog', 'Catalog', 'Catalog screen with a search bar, category filters and a row of tafsir titles'],
+    ['mfLibrary', 'Library', 'Library screen with books in progress and shelves such as Favourites, Read later and Up next'],
+    ['mfTitle', 'Title page', 'Title page for Purification of the Heart with its cover, category, length, chapter count and a Continue reading button']]);
+  V.mfModes = mfScreens([['mfScroll', 'Scroll', 'Scroll mode showing a chapter on envy as headed sections of short text'],
+    ['mfSwipe', 'Swipe', 'Swipe mode showing one idea about envy on a pink card with arrows to move between cards'],
+    ['mfListen', 'Listen', 'Listen mode with the book cover, chapter progress, playback speed and play controls']], 'screens--3');
 
   /* Attach visuals to sections */
   var addTo = function (list, id, heading, html, replaceFn) {
@@ -402,7 +418,10 @@
     return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
   }).join('') + '</div>';
   addTo(PROJECTS, 'habit-app', 'Main features', V.habScreens);
-  addTo(PROJECTS, 'kalima-clash', 'How the design evolved', V.kcGallery);
+  addTo(PROJECTS, 'marifah', 'Sizing the market', V.mfMarket);
+  addTo(PROJECTS, 'marifah', 'Positioning and messaging', V.mfMessages);
+  addTo(PROJECTS, 'marifah', 'Designing the app', V.mfTabs);
+  addTo(PROJECTS, 'marifah', 'Three ways to read one book', V.mfModes);
 
   /* Habit demo behaviour */
   var HB = { habit: 0, range: 28, data: [] };

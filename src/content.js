@@ -200,6 +200,27 @@
 
   var PROJECTS = [
     {
+      id: 'marifah', tint: 'moss-tint', name: 'Marifah', tag: 'Product & UI Design', tags: ['Product Strategy', 'UI Design', 'Concept'], title: 'Marifah',
+      oneLiner: 'Islamic books in 20-minute reads: scroll, swipe or listen',
+      head: 'Marifah: 1,400 years of Islamic literature, 20 minutes a day',
+      line: 'My own app concept. I came up with the idea, sized the market, wrote the positioning and designed every screen.',
+      art: 'marifah',
+      sections: [
+        { h: 'The idea', html: '<p>' + "Plenty of English-speaking Muslims want to read more Islamic books, but the classics are long, the shelf is expensive and it is hard to know where to start. Marifah turns each book into a 20 to 40 minute read you can scroll, swipe or listen to, so learning fits into a daily habit." + '</p>' +
+          '<ul><li><strong>Mission:</strong> make the treasures of Islamic literature accessible to every Muslim.</li><li><strong>Vision:</strong> every Muslim has a daily relationship with Islamic literature.</li><li><strong>Audience:</strong> English-speaking Muslims, 18 to 40, who want to read more Islamic books.</li></ul>' },
+        { h: 'Sizing the market', html: '<p>Before designing anything, I checked whether there were enough paying readers to make it worth building. I started with the Muslim population of four English-speaking countries and narrowed it down to the people likely to pay.</p>' },
+        { h: 'Positioning and messaging', html: '<p>' + "The most important decision was what Marifah is not. It never claims to replace scholars, courses or the books themselves. It is a stepping stone toward them, and every message is written to hold that line." + '</p>' },
+        { h: 'Designing the app', html: '<p>I designed the full app around four tabs. Home brings you back to what you are reading and shows how consistent you have been, Catalog works like a streaming service with rows of titles by topic, and Library holds the shelves you build yourself.</p>' },
+        { h: 'Three ways to read one book', html: '<p>' + "This is Marifah's core feature. Every chapter comes in three modes, and you can switch between them mid-chapter without losing your place." + '</p>' +
+          '<ul><li><strong>Scroll</strong> for readers: short sections with a heading each.</li><li><strong>Swipe</strong> for visual learners: one idea per card.</li><li><strong>Listen</strong> for commuters and auditory learners, with speed control.</li></ul>' },
+        { h: 'Content and legal groundwork', html: '<ul><li><strong>Length:</strong> each summary runs 3,000 to 6,000 words, 20 to 40 minutes at 150 words a minute, broken into sections of about 40 words.</li>' +
+          '<li><strong>Copyright:</strong> I researched how summary apps like Blinkist work. Copyright protects how ideas are expressed, not the ideas themselves, so original summaries in our own words are a new work. Partnering with publishers is still part of the plan, to be safe and to share revenue with authors.</li></ul>' },
+        { h: 'What I left out of version one', html: '<p>' + "I kept the first version to the core reading loop and parked these for later:" + '</p>' +
+          '<ul><li>A daily insight from your latest read, shareable on WhatsApp</li><li>Curated collections, such as a starter set for new Muslims</li><li>Book clubs, offline downloads and gift subscriptions</li><li>Links to buy the full book</li></ul>' }
+      ],
+      allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
+    },
+    {
       id: 'family-app', tint: 'lilac-tint', name: 'Family Ecosystem App', tag: 'UI Design', tags: ['UI Design', 'Concept'], title: 'Family Ecosystem App',
       oneLiner: "One calm app for a family's screen time, locations, tasks and calendar",
       head: 'A family operating system for time, location, tasks and calendars',
@@ -238,19 +259,6 @@
         { h: "What I'd do next", html: '<p>' + "Test the widget flow with 5 people to see whether one-tap logging holds up outside my own habits, then add optional reminders." + '</p>' }
       ],
       allTools: ['Figma', 'Google Stitch']
-    },
-    {
-      id: 'kalima-clash', tint: 'clay-tint', name: 'Kalima Clash', tag: 'Branding & Packaging', tags: ['Branding & Packaging'], title: 'Kalima Clash',
-      oneLiner: 'A Taboo-style word game for Arabic-speaking audiences',
-      head: 'Kalima Clash: a Taboo-style word game for Arabic-speaking audiences',
-      line: 'I created the brand identity and packaging for a card game, from first concepts to a print-ready box.',
-      art: 'box',
-      sections: [
-        { h: 'What I did', html: '<ul><li><strong>Branding:</strong> a brand identity and design guide rooted in traditional Arabic design.</li><li><strong>Graphic design:</strong> packaging built from that design system.</li><li><strong>Packaging:</strong> converted the designs into 3D dielines to the print manufacturer\'s specs.</li></ul>' },
-        { h: 'How the design evolved', html: steps([['Round 1', 'Explored several directions, from sleek and modern to young and playful.'], ['Round 2', 'Narrowed to a sleek, minimal look with traditional touches, like Arabic geometric patterns.'], ['Final', "Rendered the 3D packaging to the manufacturer's dimensions and sent it to production."]]) },
-
-      ],
-      allTools: ['Figma', 'Claude Design']
     }
   ];
 
@@ -262,7 +270,7 @@
 
   var esc = function (s) { return s; };
   var ICONS = /*TOOL_ICONS_JSON*/{};
-  var TOOL_MAP = { 'Framer': 'framer', 'Figma': 'figma', 'Google Analytics': 'googleanalytics', 'Twilio Segment': 'twilio', 'Adobe Workfront': 'adobe', 'Miro': 'miro', 'LucidChart': 'lucid', 'Tableau': 'tableau', 'Apps Script': 'googleappsscript', 'Contentful': 'contentful', 'Asana': 'asana', 'Canva': 'canva', 'Calendly': 'calendly', 'Zoho CRM': 'zoho', 'Zoho Campaigns': 'zoho', 'Claude Design': 'claude', 'Google Stitch': 'google', 'HubSpot': 'hubspot' };
+  var TOOL_MAP = { 'Framer': 'framer', 'Figma': 'figma', 'Google Analytics': 'googleanalytics', 'Twilio Segment': 'twilio', 'Adobe Workfront': 'adobe', 'Miro': 'miro', 'LucidChart': 'lucid', 'Tableau': 'tableau', 'Apps Script': 'googleappsscript', 'Contentful': 'contentful', 'Asana': 'asana', 'Canva': 'canva', 'Calendly': 'calendly', 'Zoho CRM': 'zoho', 'Zoho Campaigns': 'zoho', 'Claude Design': 'claude', 'Google Stitch': 'google', 'Google Docs': 'google', 'Google Sheets': 'google', 'HubSpot': 'hubspot' };
   var MONO = { 'MailerLite': 'ML', 'Apollo': 'Ap', 'MS Clarity': 'Cl', 'PowerPoint': 'P', 'Publisher': 'Pb', 'Wrike': 'W', 'MS Teams': 'T', 'Excel': 'X', 'Omnisend': 'O', 'ZoomInfo': 'Zi' };
   var LOGOS = /*LOGOS_JSON*/{};
   var BRAND = /*BRAND_JSON*/{};
