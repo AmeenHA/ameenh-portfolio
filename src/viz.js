@@ -347,23 +347,21 @@
   /* Marifah */
   ART.marifah = '<img src="' + BRAND.mfHero + '" alt="">';
   var mfScreens = function (list, cls) {
-    return '<div class="screens screens--flat' + (cls ? ' ' + cls : '') + '">' + list.map(function (s) {
+    return '<div class="screens screens--flat mf-rail' + (cls ? ' ' + cls : '') + '">' + list.map(function (s) {
       return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
     }).join('') + '</div>';
   };
   V.mfMarket = fig('From 11 million Muslims to 27,500 likely subscribers',
-    bars([['Muslims in 4 countries', 100, '11M'], ['Aged 20 to 40 (25%)', 64, '2.75M'], ['Audiobook fans (50%)', 46, '1.4M'], ['Willing to pay (2%)', 16, '27,500', true]], 100, 'moss') +
-    '<div class="mfm"><span class="mfm__lbl">Yearly revenue at</span>' + [['$40/yr', '$1.1M'], ['$50/yr', '$1.4M'], ['$60/yr', '$1.65M']].map(function (r) { return '<span class="mfm__chip"><b>' + r[1] + '</b>' + r[0] + '</span>'; }).join('') + '</div>',
+    bars([['Muslims in 4 countries', 100, '11M'], ['Aged 20 to 40 (25%)', 64, '2.75M'], ['Audiobook fans (50%)', 46, '1.4M'], ['Willing to pay (2%)', 16, '27,500', true]], 100, 'moss').replace('class="bars"', 'class="bars bars--wide"'),
     'My estimates for Canada, the US, the UK and Australia. Bars are not to scale.');
-  V.mfMessages = '<div class="table-wrap"><table><thead><tr><th>Message</th><th>How we say it</th><th>For people who…</th></tr></thead><tbody>' +
+  V.mfMessages = '<div class="mfmsg">' +
     [['Accessible', '1,400 years of Islamic literature, in your pocket', 'find Islamic books hard to get or costly'],
      ['Many modes', 'Learn by listening or by reading? Choose your mode.', 'prefer reading, or prefer listening'],
      ['Daily habit', 'The best of Islamic books, 20 minutes a day', 'want a daily learning habit']].map(function (r) {
-      return '<tr><td><strong>' + r[0] + '</strong></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
-    }).join('') + '</tbody></table></div>' +
+      return '<div class="mfmsg__card"><span class="mfmsg__name">' + r[0] + '</span><span class="mfmsg__say">“' + r[1] + '”</span><span class="mfmsg__for">For people who ' + r[2] + '</span></div>';
+    }).join('') + '</div>' +
     fig('Brand voice',
       '<div class="mfv">' + [['Warm, like a friend a bit further along', 'not preachy', '“Got 20 minutes? Here’s what Ibn al-Qayyim says about worry.”'],
-        ['Humble, a starting point', 'not the authority on Islam', '“Loved this? Here’s the full book.”'],
         ['Encouraging', 'not guilt-driven', '“Welcome back. Pick up where you left off.”'],
         ['Clear, plain English', 'not academic', '“Tawakkul: trusting Allah after doing your part.”']].map(function (r) {
         return '<div class="mfv__row"><span class="mfv__we"><b>' + r[0] + '</b><small>' + r[1] + '</small></span><span class="mfv__say">' + r[2] + '</span></div>';
