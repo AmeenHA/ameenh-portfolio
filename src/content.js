@@ -200,6 +200,29 @@
 
   var PROJECTS = [
     {
+      id: 'suffah', tint: 'moss-tint', name: 'Suffah', tag: 'Startup \u00b7 Product & Brand', tags: ['Startup', 'Product Strategy', 'Branding', 'UI Design', 'In beta testing'], title: 'Suffah',
+      oneLiner: 'Bite-sized Islamic lessons, five minutes a day',
+      head: 'Suffah: making Islamic learning a five-minute daily habit',
+      line: 'A startup I co-founded with two partners. I shaped the product, built the brand and positioning, and designed the app we put in front of testers.',
+      art: 'suffah',
+      sections: [
+        { h: 'The idea', html: '<p>' + "The name comes from al-Suffah, the platform in the Prophet\u2019s ﷺ mosque in Madinah where the first students of Islam lived and learned." + '</p>' +
+          '<p>' + "Many Muslims want to learn more about their deen but don\u2019t know where to start, can\u2019t find long blocks of time, or find content online too scattered to build on. Suffah turns that into a structured path of five-minute lessons." + '</p>' +
+          '<ul><li><strong>Mission:</strong> help Muslims build a lasting daily connection with their deen, one bite-sized lesson at a time.</li><li><strong>Vision:</strong> a world where seeking Islamic knowledge is natural and habitual.</li></ul>' },
+        { h: 'Who it\u2019s for', html: '<p>Three personas, each with a different reason they struggle to keep learning, and a different first path.</p>' },
+        { h: 'Positioning', html: '<p>' + "I positioned Suffah as its own category, the daily Islamic micro-learning app, rather than \u201cDuolingo for Islam.\u201d It\u2019s also a stepping stone toward courses and books, never a replacement for them." + '</p>' +
+          steps([['Benefit', 'Leads: a daily step toward knowledge and closeness to Allah.'], ['Values', 'Leads: seeking knowledge is something the audience already cares about.'], ['Market', 'Supports: the daily Islamic micro-learning app.'], ['Process', 'Proof: structured paths, with lessons planned for scholar review.']]) +
+          '<p><strong>Tagline:</strong> \u201c1% more knowledgeable in Islam, every day.\u201d</p>' },
+        { h: 'Product principles', html: '<p>Four rules shaped every screen. Three paths launch first: the 5 Pillars, Quranic Sciences and the Seerah.</p>' +
+          steps([['Digestible', 'Large visuals and at most 120 characters of text per card.'], ['Interactive', 'Swipe-through lessons that feel familiar to anyone used to social media.'], ['Habit-forming', 'A daily goal, progress dots and paths with checkpoints.'], ['Reinforced', 'Quizzes after every few cards: multiple choice, fill in the blank, matching and sequencing.']]) },
+        { h: 'Onboarding that builds belonging', html: '<p>Onboarding explains the name, shares a hadith on seeking knowledge, and invites users in: \u201cLet\u2019s begin this journey together, O Seeker of Knowledge.\u201d</p>' },
+        { h: 'Paths and progress', html: '<p>Home brings you back to the path you\u2019re on and shows how consistent you\u2019ve been. Each path is a winding journey of short lessons, grouped into sections with a review at the end.</p>' },
+        { h: 'Lessons and quizzes', html: '<p>' + "Each lesson is a few illustrated cards followed by quick checks. I also designed an original sound and haptics kit using only the daf and riq, so completing a lesson feels rewarding without music." + '</p>' },
+        { h: 'Testing and what changed', html: '<p>We ran a first round of closed testing in November 2026. I turned the feedback into a revision plan and redesigned the app before round 2. In our team retro we also dropped streaks for a gentler measure of consistency, to keep the brand\u2019s no-guilt promise.</p>' }
+      ],
+      allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
+    },
+    {
       id: 'marifah', tint: 'moss-tint', name: 'Marifah', tag: 'Product & UI Design', tags: ['Product Strategy', 'UI Design', 'Concept'], title: 'Marifah',
       oneLiner: 'Full Islamic books you can scroll, swipe or listen to',
       head: 'Marifah: 1,400 years of Islamic literature, 20 minutes a day',
@@ -235,35 +258,9 @@
         { h: 'Brand voice', html: '<p>A friend who’s on the same journey, not a coach yelling from the sidelines. The audience already feels guilty, so Tajdid never uses loss, shame or spiritual pressure.</p>' },
         { h: 'Getting started', html: '<p>New users set their location, choose how prayer times are calculated, pick a few starter habits and set reminders. Salah is already on the list, so day one is never empty.</p>' },
         { h: 'Built around Salah', html: '<ul><li><strong>Salah-centred day:</strong> your day is a timeline that flows around the five prayers.</li><li><strong>Habits timed to prayers:</strong> schedule a habit for “10 minutes after Fajr” and it moves with the prayer times.</li><li><strong>Hijri habits:</strong> habits that follow the moon, like fasting the white days.</li></ul>' },
-        { h: 'Tracking what you’ve built', html: '<p>' + "Tajdid shows what you’ve done, not what you’ve missed. Completion rates, dot grids and trends replace streaks, paused days don’t count against you, and gentle insights point out patterns, like which prayer is hardest to keep." + '</p>' },
-        { h: 'Go-to-market plan', html: '<p>The pre-launch goal is to validate the messaging and build a founding community that becomes Tajdid’s first reviews.</p>' }
+        { h: 'Tracking what you’ve built', html: '<p>' + "Tajdid shows what you’ve done, not what you’ve missed. Completion rates, dot grids and trends replace streaks, paused days don’t count against you, and gentle insights point out patterns, like which prayer is hardest to keep." + '</p>' }
       ],
       allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
-    },
-    {
-      id: 'family-app', tint: 'lilac-tint', name: 'Family Ecosystem App', tag: 'UI Design', tags: ['UI Design', 'Concept'], title: 'Family Ecosystem App',
-      oneLiner: "One calm app for a family's screen time, locations, tasks and calendar",
-      head: 'A family operating system for time, location, tasks and calendars',
-      line: 'A mobile concept that brings parental controls, shared routines and everyday coordination into one calm interface.',
-      art: 'phone',
-      sections: [
-        { h: 'Why I designed it', html: '<p>' + "Families juggle a screen-time app, a location app, a chore chart and a shared calendar, and none of them talk to each other. I wanted to see what one calm app could look like if it brought all four together, with controls parents trust and a version kids don't resent opening." + '</p>' },
-        { h: 'Two user flows', html: '<p>Parents and kids get separate flows. Parents have admin controls; kids see the same features with less control.</p>' + VIS('user flow diagram') },
-        { h: 'Main features', html: '<ul><li><strong>Screen time:</strong> app limits, category breakdowns and usage trends per child.</li><li><strong>Location:</strong> where family members are, without heavy surveillance.</li><li><strong>Tasks:</strong> routines as shared agreements, with status and a visible sense of completion.</li><li><strong>Calendar:</strong> everyone\'s commitments on one daily schedule.</li></ul>' },
-        { h: 'Market and positioning research', html: '<p>I compared 7 apps on rating, downloads, pricing and features to find the gap: screen-time apps don\'t coordinate the family, and family organizers don\'t manage screens. I also weighed what insight parents want against the privacy and autonomy kids want.</p>' +
-          '<div class="table-wrap"><table><thead><tr><th>App</th><th>Rating</th><th>Downloads</th><th>Pricing</th><th>Key features</th></tr></thead><tbody>' +
-          [['KahfGuard', '4.9', '1M+', '$48/yr (1 device) · $120/yr (unlimited)', 'App/screen control'],
-           ['Qustodio', '3.4', '5M+', '$86/yr (Basic) · $160/yr (Complete)', 'App/screen control, location, call/SMS monitoring'],
-           ['FamilyWall', '4.7', '5M+', 'Free tier · $50/yr Premium', 'Calendar, meal planner, budget, location, lists, storage'],
-           ['Cozi', '4.6', '5M+', 'Free tier · $50/yr Premium', 'Calendar, lists, recipes'],
-           ['Kids360', '4.4', '10M+', '$35–70/yr (feature-based)', 'App/screen control, internet safety, location, tasks, alerts'],
-           ['Kidsee', '4.5', '100k+', '$30/yr', 'Location, app/screen/web control'],
-           ['Nori', '4.6', '100k+', 'Free tier · $60/yr Plus', 'Calendar, tasks, lists, recipes']].map(function (r) {
-            return '<tr><td><strong>' + r[0] + '</strong></td><td class="num">' + r[1] + '</td><td class="num">' + r[2] + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td></tr>';
-          }).join('') + '</tbody></table></div>' },
-        { h: 'What I learned', html: '<p class="learned">' + "The hardest design problem was trust, not features. Every screen had to balance what parents want to see against the privacy kids want, especially location." + '</p>' },
-      ],
-      allTools: ['Figma', 'Google Stitch', 'Claude Design']
     },
   ];
 

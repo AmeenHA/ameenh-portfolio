@@ -316,26 +316,6 @@
       '</div>';
     }).join('') + '</div>', 'Each test varied one thing: which pain point or feature to lead with, which persona or industry to target, or when to reach out.');
 
-  /* Family app */
-  var FEAT = ['Screen time', 'Location', 'Tasks', 'Calendar'];
-  var COMP = [['KahfGuard', [1, 0, 0, 0]], ['Qustodio', [1, 1, 0, 0]], ['FamilyWall', [0, 1, 0, 1]], ['Cozi', [0, 0, 0, 1]], ['Kids360', [1, 1, 1, 0]], ['Kidsee', [1, 1, 0, 0]], ['Nori', [0, 0, 1, 1]], ['My concept', [1, 1, 1, 1], 1]];
-  V.famGrid = fig('Which apps cover the four core features',
-    '<div class="table-wrap"><table class="mx"><thead><tr><th>App</th>' + FEAT.map(function (f) { return '<th>' + f + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      COMP.map(function (r) { return '<tr' + (r[2] ? ' class="mx__me"' : '') + '><td>' + r[0] + '</td>' + r[1].map(function (v) { return '<td class="mx__c">' + (v ? '<span class="mx__yes" aria-label="Yes">✓</span>' : '<span class="mx__no" aria-label="No">–</span>') + '</td>'; }).join('') + '</tr>'; }).join('') +
-    '</tbody></table></div>', 'Read from the Key features column above. Lists and recipes aren\'t counted as tasks.');
-  var flowLane = function (who, tile, items) {
-    return '<div class="ufl__lane"><span class="ufl__who ' + tile + '">' + who + '</span>' + DOWN.replace('flow__arrow', 'flow__arrow flow__arrow--down') + '<span class="chip">Home</span>' + DOWN.replace('flow__arrow', 'flow__arrow flow__arrow--down') +
-      '<div class="ufl__grid">' + items.map(function (i) { return '<div class="ufl__card"><b>' + i[0] + '</b><span>' + i[1] + '</span></div>'; }).join('') + '</div></div>';
-  };
-  V.famFlow = fig('Two user flows, same features',
-    '<div class="ufl">' +
-      flowLane('Parent', 'tile-lilac', [['Screen time', 'Set app limits, see trends per child'], ['Location', 'See where family members are'], ['Tasks', 'Create routines, check status'], ['Calendar', 'Manage everyone\'s schedule']]) +
-      flowLane('Kid', 'tile-sun', [['Screen time', 'See own usage and limits'], ['Location', 'Share own location'], ['Tasks', 'Complete routines'], ['Calendar', 'See the family schedule']]) +
-    '</div>');
-  V.famMedia = VIS('3–4 key screens from Figma (e.g. parent home, screen time, tasks, calendar).');
-
-  /* Habit app */
-
   /* Marifah */
   ART.marifah = '<img src="' + BRAND.mfHero + '" alt="">';
   var mfScreens = function (list, cls) {
@@ -366,6 +346,32 @@
     ['mfSwipe', 'Swipe', 'Swipe mode showing one idea about envy on a pink card with arrows to move between cards'],
     ['mfListen', 'Listen', 'Listen mode with the book cover, chapter progress, playback speed and play controls']], 'screens--3');
 
+  /* Suffah */
+  ART.suffah = '<img src="' + BRAND.sfHero + '" alt="">';
+  V.sfPersonas = '<div class="tjp">' + [
+    ['Sara', 'The starter', '21, university student', 'Too much content, no clear entry point, and a sense that everyone else already knows more.', 'Five Pillars', 'Start here. Go deeper when you’re ready.'],
+    ['Omar', 'The busy one', '29, office worker with a daily commute', 'Has the intention but no long blocks of time.', 'Seerah', 'Five minutes. One lesson. One step forward.'],
+    ['Hassan', 'The foundation builder', '26, early-career and self-motivated', 'Scattered content that doesn’t build on itself, with no sense of progress.', 'Quranic Sciences', 'Build the foundation before the deep dive.']].map(function (p) {
+      return '<div class="tjp__card"><span class="tjp__tag">First path: ' + p[4] + '</span><span class="tjp__name">' + p[0] + ', “' + p[1] + '”</span><span class="tjp__meta">' + p[2] + '</span><p class="tjp__pain">' + p[3] + '</p><p class="tjp__quote">“' + p[5] + '”</p></div>';
+    }).join('') + '</div>';
+  V.sfOnb = mfScreens([['sfWelcome', 'Welcome', 'Suffah welcome screen with the headline 1% more knowledgeable in Islam, every day'],
+    ['sfStory', 'What is Suffah?', 'Onboarding slide explaining that Suffah is named after the first classroom, with a photo of old Madinah'],
+    ['sfBegin', 'Begin', 'Onboarding screen reading Let’s begin this journey together, O Seeker of Knowledge']], 'screens--3');
+  V.sfPaths = mfScreens([['sfHome', 'Home', 'Home screen greeting the user, with a Continue card for The Rashidun path and a daily reminder quote'],
+    ['sfPath', 'Path intro', 'Path intro for Stories of the Prophets with 12 units, about 5 minutes per lesson and a list of what you’ll learn'],
+    ['sfJourney', 'Lesson journey', 'Winding lesson journey for The Rashidun with three lessons done and the next lesson ready to start']], 'screens--3');
+  V.sfLessons = mfScreens([['sfLesson', 'Lesson', 'Lesson card showing how scattered pieces of the Quran were gathered into one copy, with one line of text'],
+    ['sfQuiz', 'Quiz', 'Multiple choice quiz with the correct answer highlighted and a short explanation'],
+    ['sfDone', 'Lesson complete', 'Lesson complete screen with a lime star, plus 20 XP and progress through the section']], 'screens--3');
+  V.sfRevisions = fig('Round 1 feedback, and what I changed',
+    '<div class="mfv">' + [['Testers didn’t know what “Suffah” meant', 'Added a “What is Suffah?” story and a hadith on seeking knowledge to onboarding.'],
+      ['The app didn’t feel like being part of something bigger', 'A new Begin screen welcomes each user as a “Seeker of Knowledge.”'],
+      ['The home page felt too big and cluttered', 'Shrank titles, cards and spacing, and redesigned the Continue cards and greeting.'],
+      ['The app lacked a memorable identity', 'New logo, colour-coded path tiles and completion animations across the app.'],
+      ['The app\u2019s name barely appeared anywhere', 'Added \u201cWelcome to Suffah\u201d under the greeting on Home.']].map(function (r) {
+      return '<div class="mfv__row"><span class="mfv__we"><small>Tester feedback</small><b>' + r[0] + '</b></span><span class="mfv__say">' + r[1] + '</span></div>';
+    }).join('') + '</div>');
+
   /* Tajdid */
   ART.tajdid = '<img src="' + BRAND.tjHero + '" alt="">';
   V.tjPersonas = '<div class="tjp">' + [
@@ -390,13 +396,6 @@
   V.tjTrack = mfScreens([['tjStats', 'Stats', 'Stats screen showing 80% completed this week and an insight that Fajr is the hardest prayer, kept on time 52% of days'],
     ['tjDetail', 'Habit detail', 'Habit detail for Read 2 pages of Quran, 83% completed in October with a dot grid and a pause option'],
     ['tjWeek', 'Week', 'Week view showing 48% completed so far with tap-to-log circles for each habit']], 'screens--3');
-  V.tjGtm = fig('Pre-launch plan',
-    '<div class="tjg"><div class="tjg__goal"><b>500</b><span>waitlist signups by launch</span></div>' +
-    '<div class="tjg__flow">' + ['Instagram', 'Landing page', 'Waitlist form'].map(function (x) { return '<span class="step">' + x + '</span>'; }).join('<span class="flow__arrow" data-icon="arrow-right" data-size="16" aria-hidden="true"></span>') + '</div>' +
-    '<div class="tjg__phases"><div><span class="tjg__when">Days 1–30</span><b>Discipline</b><span>“Ramadan keeps you disciplined for 1 month. This app keeps you for the other 11.”</span></div>' +
-    '<div><span class="tjg__when">Days 31–60</span><b>Grow in your deen</b><span>Feature stories: Salah-centred days, Hijri habits, habits timed to prayers.</span></div></div></div>',
-    'Content follows an 80/20 rule: at least 80% educational and inspirational posts, at most 20% about the product.');
-
   /* Attach visuals to sections */
   var addTo = function (list, id, heading, html, replaceFn) {
     var item = list.filter(function (x) { return x.id === id; })[0];
@@ -428,18 +427,16 @@
   WORK.filter(function (w) { return w.id === 'rippel'; })[0].problem += shot(BRAND.rippelApp, 'The Rippel app home screen on a phone, showing trending politicians, a Log a petition button and a post from a citizen', 'The Rippel app home screen.', 'shot--phone');
   addTo(WORK, 'gofleet', 'Extended the funnel from 3 stages to 5', V.gfFunnels);
   addTo(WORK, 'gofleet', 'Tested messaging, audience and timing', V.gfPersonas);
-  addTo(PROJECTS, 'family-app', 'Two user flows', '', function (h) { return h.replace(/<div class="visual-ph"[^>]*>TODO \(visual\): user flow diagram<\/div>/, '') + V.famFlow; });
-  V.famScreens = '<div class="screens">' + [['famPhone', 'Screen time', 'Phone Use screen showing 2h 16m of screen time against a 3 hour limit, split by app, with an hourly usage chart'], ['famLoc', 'Location', 'Location screen showing a child on a map with their current address, battery level and recent places'], ['famTasks', 'Tasks', 'Tasks screen showing 2 of 4 tasks done today, with to-do, late and done states'], ['famCal', 'Calendar', 'Calendar day view with swimming, a Quran session and a family dinner']].map(function (s) {
-    return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
-  }).join('') + '</div>';
-  addTo(PROJECTS, 'family-app', 'Main features', V.famScreens);
-  addTo(PROJECTS, 'family-app', 'Market and positioning research', '', function (h) { return h + V.famGrid; });
+  addTo(PROJECTS, 'suffah', 'Who it\u2019s for', V.sfPersonas);
+  addTo(PROJECTS, 'suffah', 'Onboarding that builds belonging', V.sfOnb);
+  addTo(PROJECTS, 'suffah', 'Paths and progress', V.sfPaths);
+  addTo(PROJECTS, 'suffah', 'Lessons and quizzes', V.sfLessons);
+  addTo(PROJECTS, 'suffah', 'Testing and what changed', V.sfRevisions);
   addTo(PROJECTS, 'tajdid', 'Who it\u2019s for', V.tjPersonas);
   addTo(PROJECTS, 'tajdid', 'Brand voice', V.tjVoice);
   addTo(PROJECTS, 'tajdid', 'Getting started', V.tjOnb);
   addTo(PROJECTS, 'tajdid', 'Built around Salah', V.tjSalah);
   addTo(PROJECTS, 'tajdid', 'Tracking what you\u2019ve built', V.tjTrack);
-  addTo(PROJECTS, 'tajdid', 'Go-to-market plan', V.tjGtm);
   addTo(PROJECTS, 'marifah', 'Sizing the market', V.mfMarket);
   addTo(PROJECTS, 'marifah', 'Positioning and messaging', V.mfMessages);
   addTo(PROJECTS, 'marifah', 'Designing the app', V.mfTabs);
