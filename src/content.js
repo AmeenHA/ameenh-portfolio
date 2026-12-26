@@ -366,7 +366,7 @@
         '<div class="ah-stat ah-stat--sun"><div class="ah-stat__label"><span>A/B tests run</span></div><div class="ah-stat__value">100+</div></div>' +
         '<div class="ah-stat"><div class="ah-stat__label"><span>Conversions driven at HelloFresh alone</span></div><div class="ah-stat__value">34k+</div></div>' +
       '</div>' +
-      '<section class="ah-panel" id="work" aria-labelledby="work-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="work-h">Marketing case studies</h2></div>' +
+      '<section class="ah-panel" id="work" aria-labelledby="work-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="work-h">Marketing Case Studies</h2></div>' +
         '<div class="work-list">' + WORK.map(workCard).join('') + '</div></section>' +
       '<section class="ah-panel" id="projects" aria-labelledby="proj-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="proj-h">Projects & side quests</h2></div>' +
         '<div class="proj-grid">' + PROJECTS.map(projCard).join('') + '</div></section>' +
