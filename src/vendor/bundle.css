@@ -14,7 +14,7 @@
 .ah svg { display: block; flex: none; }
 .ah :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .ah-muted { color: var(--ink-muted); }
-.ah-mono { font-family: var(--font-mono); font-size: 12px; line-height: 16.8px; letter-spacing: 0.6px; text-transform: uppercase; }
+.ah-mono { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
 .ah-num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Button ---------- */
@@ -48,7 +48,7 @@
 .ah-icon-btn--lg svg { width: 18px; height: 18px; }
 .ah-icon-btn--chroma { background: rgba(255,255,255,0.6); color: var(--on-chroma); }
 .ah-icon-btn--action { background: var(--action); color: var(--on-action); }
-.ah-icon-btn .ah-mono { font-size: 11px; letter-spacing: 0; text-transform: none; font-weight: 500; }
+.ah-icon-btn .ah-mono { font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 700; }
 
 /* ---------- Icon chip & date chip ---------- */
 .ah-chip-icon {
