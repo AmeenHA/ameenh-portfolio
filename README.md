@@ -1,6 +1,20 @@
 # ameenh.com
 
-Ameen H.'s portfolio. Vercel deploys the `site/` folder on every push to `main` (settings in `vercel.json`).
+Ameen Aamir's portfolio. Vercel publishes the `site/` folder on every push to `main`.
 
-- Source lives in `src/` (`template.html`, `content.js` for copy and case studies, `viz.js` for diagrams, `*.json` for embedded images and logos).
-- Rebuild with `python3 src/build.py`, then commit `site/index.html` along with the source changes.
+**To change something, edit `src/`, then run `node src/build.mjs` and commit everything.** Never edit `site/*.html` by hand.
+
+| To change | Edit |
+|---|---|
+| Page titles, Google descriptions, page addresses, section headings, links between pages | `src/seo.mjs` |
+| Case study and project copy | `src/content.js` |
+| Diagrams and screenshots | `src/viz.js` |
+| Footer and bottom menu | `src/shell.html` |
+| Styles | `src/site.css` |
+| Theme switch, clock, copy-email button | `src/client.js` |
+
+- **New image:** add it to `site/assets/img/` with a descriptive name and list its size in `src/images.json`.
+- **Link-preview images:** run `python3 src/make_previews.py` after changing a headline or number.
+- **Changed a page's content?** Update its `updated` date in `src/seo.mjs`, so the sitemap stays honest.
+- **Changing a page address?** Add the old one to `redirects` (see `OLD_PATHS`) so existing links keep working.
+- The build also writes `sitemap.xml`, `robots.txt`, `404.html` and `vercel.json`.

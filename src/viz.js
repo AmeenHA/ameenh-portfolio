@@ -85,7 +85,7 @@
   };
   V.teams = fig('How the journey moved through 2 agencies and 3 internal teams',
     '<div class="tm">' +
-      '<div class="tm__me"><span class="tm__av">AH</span><div><b>Me: journey owner</b><span>Designed the journey, briefed every team and managed each hand-off</span></div></div>' +
+      '<div class="tm__me"><span class="tm__av">AA</span><div><b>Me: journey owner</b><span>Designed the journey, briefed every team and managed each hand-off</span></div></div>' +
       '<ol class="tm__list">' +
         tm(1, 'Superside', 'Agency', 'Designed the creative: email templates and push notifications') +
         tm(2, 'Brand team', 'Internal team', 'Checked every asset against the newly updated brand') +
@@ -317,7 +317,7 @@
     }).join('') + '</div>', 'Each test varied one thing: which pain point or feature to lead with, which persona or industry to target, or when to reach out.');
 
   /* Marifah */
-  ART.marifah = '<img src="' + BRAND.mfHero + '" alt="">';
+  ART.marifah = '<img src="' + BRAND.mfHero + '" alt="' + SEO.marifah.imageAlt + '">';
   var mfScreens = function (list, cls) {
     return '<div class="screens screens--flat mf-rail' + (cls ? ' ' + cls : '') + '">' + list.map(function (s) {
       return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
@@ -347,7 +347,7 @@
     ['mfListen', 'Listen', 'Listen mode with the book cover, chapter progress, playback speed and play controls']], 'screens--3');
 
   /* Suffah */
-  ART.suffah = '<img src="' + BRAND.sfHero + '" alt="">';
+  ART.suffah = '<img src="' + BRAND.sfHero + '" alt="' + SEO.suffah.imageAlt + '">';
   V.sfPersonas = '<div class="tjp">' + [
     ['Sara', 'The starter', '21, university student', 'Too much content, no clear entry point, and a sense that everyone else already knows more.', 'Five Pillars', 'Start here. Go deeper when you’re ready.'],
     ['Omar', 'The busy one', '29, office worker with a daily commute', 'Has the intention but no long blocks of time.', 'Seerah', 'Five minutes. One lesson. One step forward.'],
@@ -373,7 +373,7 @@
     }).join('') + '</div>');
 
   /* Tajdid */
-  ART.tajdid = '<img src="' + BRAND.tjHero + '" alt="">';
+  ART.tajdid = '<img src="' + BRAND.tjHero + '" alt="' + SEO.tajdid.imageAlt + '">';
   V.tjPersonas = '<div class="tjp">' + [
     ['Yusuf', 'The Restarter', 'Primary', '24, junior analyst', 'Has started the same habits many times. Streak apps make him quit the moment he breaks a chain.', 'I’m good for a week, then I miss one day and the whole thing collapses.'],
     ['Amina', 'The Intentional Builder', 'Secondary', '28, pharmacist', 'Tracks Hijri dates and prayer-relative timings by hand, across three apps.', 'I want my habits to fit around salah, not compete with my calendar.'],
@@ -442,31 +442,3 @@
   addTo(PROJECTS, 'marifah', 'Designing the app', V.mfTabs);
   addTo(PROJECTS, 'marifah', 'Three ways to read one book', V.mfModes);
 
-  /* Habit demo behaviour */
-  var HB = { habit: 0, range: 28, data: [] };
-  (function seed() {
-    var rates = [0.72, 0.55, 0.85];
-    for (var h = 0; h < 3; h++) { var a = [], x = 7 + h * 13; for (var d = 0; d < 84; d++) { x = (x * 9301 + 49297) % 233280; a.push(x / 233280 < rates[h] ? 1 : 0); } HB.data.push(a); }
-  })();
-  function hbRender(root) {
-    var a = HB.data[HB.habit].slice(84 - HB.range), done = a.reduce(function (s, v) { return s + v; }, 0), streak = 0;
-    for (var i = a.length - 1; i >= 0 && a[i]; i--) streak++;
-    var grid = root.querySelector('[data-hb-grid]');
-    grid.className = 'hb__grid hb__grid--' + HB.range;
-    grid.innerHTML = a.map(function (v, i) { return '<button type="button" class="hb__dot' + (v ? ' on' : '') + '" data-hb-i="' + (84 - HB.range + i) + '" aria-pressed="' + !!v + '" aria-label="Day ' + (i + 1) + (v ? ', done' : ', not done') + '"></button>'; }).join('');
-    root.querySelector('[data-hb-done]').textContent = done;
-    root.querySelector('[data-hb-rate]').textContent = Math.round(done / a.length * 100) + '%';
-    root.querySelector('[data-hb-streak]').textContent = streak;
-    root.querySelectorAll('[data-hb-habit]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-hb-habit') === HB.habit)); });
-    root.querySelectorAll('[data-hb-range]').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.getAttribute('data-hb-range') === HB.range)); });
-  }
-  document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-hb-habit],[data-hb-range],[data-hb-i]');
-    if (!t) return;
-    var root = t.closest('[data-hb]');
-    if (t.hasAttribute('data-hb-habit')) HB.habit = +t.getAttribute('data-hb-habit');
-    else if (t.hasAttribute('data-hb-range')) HB.range = +t.getAttribute('data-hb-range');
-    else { var i = +t.getAttribute('data-hb-i'); HB.data[HB.habit][i] = HB.data[HB.habit][i] ? 0 : 1; }
-    hbRender(root);
-  });
-  window.__hbInit = function (scope) { var r = scope.querySelector('[data-hb]'); if (r) hbRender(r); };

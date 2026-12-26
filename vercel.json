@@ -3,56 +3,102 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "site",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/bobabud",
-      "destination": "/#bobabud",
+      "destination": "/work/bobabud-go-to-market",
       "permanent": true
     },
     {
       "source": "/turbotax",
-      "destination": "/#turbotax",
+      "destination": "/work/turbotax-lifecycle-marketing",
       "permanent": true
     },
     {
       "source": "/hellofresh",
-      "destination": "/#hellofresh",
+      "destination": "/work/hellofresh-direct-mail-marketing",
       "permanent": true
     },
     {
       "source": "/ricoh",
-      "destination": "/#ricoh",
+      "destination": "/work/ricoh-sales-enablement",
       "permanent": true
     },
     {
       "source": "/explorerhop",
-      "destination": "/#explorerhop",
+      "destination": "/work/explorerhop-email-segmentation",
       "permanent": true
     },
     {
       "source": "/rippel",
-      "destination": "/#rippel",
+      "destination": "/work/rippel-customer-validation",
       "permanent": true
     },
     {
       "source": "/gofleet",
-      "destination": "/#gofleet",
+      "destination": "/work/gofleet-b2b-lead-nurturing",
+      "permanent": true
+    },
+    {
+      "source": "/suffah",
+      "destination": "/projects/suffah-islamic-learning-app",
+      "permanent": true
+    },
+    {
+      "source": "/marifah",
+      "destination": "/projects/marifah-islamic-books-app",
+      "permanent": true
+    },
+    {
+      "source": "/tajdid",
+      "destination": "/projects/tajdid-islamic-habit-app",
       "permanent": true
     },
     {
       "source": "/family-app",
-      "destination": "/#family-app",
+      "destination": "/#projects",
       "permanent": true
     },
     {
       "source": "/habit-app",
-      "destination": "/#habit-app",
+      "destination": "/#projects",
       "permanent": true
     },
     {
       "source": "/kalima-clash",
-      "destination": "/#kalima-clash",
+      "destination": "/#projects",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(site.css|site.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(img|og)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

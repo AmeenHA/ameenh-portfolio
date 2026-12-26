@@ -1,4 +1,5 @@
-(function () {
+// Page copy and layout. Runs at build time only (see build.mjs); browser behaviour is in client.js.
+(function (ENV) {
   var T = function (s) { return '<span class="todo">TODO: ' + s + '</span>'; };
   var TB = function (todo, body) { return '<div class="todo-block"><span class="todo">TODO: ' + todo + '</span>' + (body ? '<p>' + body + '</p>' : '') + '</div>'; };
   var VIS = function (s) { return '<div class="visual-ph" role="note">TODO (visual): ' + s + '</div>'; };
@@ -271,11 +272,13 @@
   };
 
   var esc = function (s) { return s; };
-  var ICONS = /*TOOL_ICONS_JSON*/{};
+  var ICONS = ENV.icons;
   var TOOL_MAP = { 'Framer': 'framer', 'Figma': 'figma', 'Google Analytics': 'googleanalytics', 'Twilio Segment': 'twilio', 'Adobe Workfront': 'adobe', 'Miro': 'miro', 'LucidChart': 'lucid', 'Tableau': 'tableau', 'Apps Script': 'googleappsscript', 'Contentful': 'contentful', 'Asana': 'asana', 'Canva': 'canva', 'Calendly': 'calendly', 'Zoho CRM': 'zoho', 'Zoho Campaigns': 'zoho', 'Claude Design': 'claude', 'Google Stitch': 'google', 'Google Docs': 'google', 'Google Sheets': 'google', 'HubSpot': 'hubspot' };
   var MONO = { 'MailerLite': 'ML', 'Apollo': 'Ap', 'MS Clarity': 'Cl', 'PowerPoint': 'P', 'Publisher': 'Pb', 'Wrike': 'W', 'MS Teams': 'T', 'Excel': 'X', 'Omnisend': 'O', 'ZoomInfo': 'Zi' };
-  var LOGOS = /*LOGOS_JSON*/{};
-  var BRAND = /*BRAND_JSON*/{};
+  var LOGOS = ENV.logos;
+  var BRAND = ENV.brand;
+  var SEO = ENV.seo, NAME = ENV.name;
+  var url = function (id) { return SEO[id].path; };
 /*VIZ_JS*/
   var IMG = { 'MailerLite': ['mailerlite', 1], 'Apollo': ['apollo', 1], 'ZoomInfo': ['zoominfo', 1], 'PowerPoint': ['powerpoint', 0], 'Excel': ['excel', 0], 'Wrike': ['wrike', 1], 'Publisher': ['publisher', 0], 'Brevo': ['brevo', 1], 'MS Teams': ['teams', 0], 'MS Clarity': ['clarity', 0] };
   var toolMark = function (name) {
@@ -291,43 +294,20 @@
   var SVG = function (p) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
   var MOON = '<span class="ic-moon">' + SVG('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>') + '</span>';
   var SUN = '<span class="ic-sun">' + SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>') + '</span>';
-  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    return t ? t === 'dark' : !!(mq && mq.matches);
-  }
-  function syncToggles() {
-    var d = isDark();
-    document.querySelectorAll('.theme-toggle').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(d));
-      b.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode');
-      b.title = d ? 'Light mode' : 'Dark mode';
-    });
-  }
-  try { var saved = localStorage.getItem('ah-theme'); if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved); } catch (e) {}
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.theme-toggle');
-    if (!b) return;
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ah-theme', next); } catch (err) {}
-    syncToggles();
-  });
-  if (mq && mq.addEventListener) mq.addEventListener('change', syncToggles);
-
-  var header = function (current) {
+  var header = function (current, isHome) {
+    var base = isHome ? '' : '/';
     var nav = [['home', 'Home'], ['work', 'Work'], ['projects', 'Projects'], ['contact', 'Contact']];
     return '<header class="ah-header">' +
       '<div class="ah-header__clock" data-clock="America/Toronto"><span>Eastern Time</span></div>' +
-      '<nav class="ah-nav" aria-label="Main">' + nav.map(function (n) { return '<a href="#' + n[0] + '"' + (n[0] === current ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
+      '<nav class="ah-nav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + (n[0] === 'contact' ? '#contact' : n[0] === 'home' && !isHome ? '/' : base + '#' + n[0]) + '"' + (n[0] === current ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="ah-header__social"><a class="ah-icon-btn ah-icon-btn--raised" href="https://www.linkedin.com/in/ameenha/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ah-mono">in</span></a>' +
       '<a class="ah-icon-btn ah-icon-btn--raised" href="#contact" aria-label="Email"><span data-icon="mail"></span></a>' +
-      '<button class="ah-icon-btn ah-icon-btn--raised theme-toggle" type="button" aria-label="' + (isDark() ? 'Switch to light mode' : 'Switch to dark mode') + '" aria-pressed="' + isDark() + '">' + MOON + SUN + '</button></div>' +
+      '<button class="ah-icon-btn ah-icon-btn--raised theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">' + MOON + SUN + '</button></div>' +
       '</header>';
   };
 
   function workCard(w) {
-    return '<a class="work" id="w-' + w.id + '" href="#' + w.id + '" aria-label="' + w.co + ' case study: ' + w.head + '">' +
+    return '<a class="work" id="w-' + w.id + '" href="' + url(w.id) + '" aria-label="' + w.co + ' case study: ' + w.head + '">' +
       '<div class="work__tile tile-' + w.tile + '"><div><div class="work__co">' + w.co + '</div><div class="work__dates">' + w.dates + '</div></div>' +
       '<div class="work__big">' + w.big[0] + '<small>' + w.big[1] + '</small></div></div>' +
       '<div class="work__body"><p class="work__role">' + w.role + '</p>' +
@@ -337,8 +317,8 @@
       '<span class="ah-icon-btn" data-icon="arrow-right" aria-hidden="true"></span></a>';
   }
   function projCard(p) {
-    return '<a class="ah-project" href="#' + p.id + '" aria-label="' + p.name + ' project">' +
-      '<div class="ah-project__media ah-fill-' + p.tint + '" role="img" aria-label="Illustration for ' + p.name + '">' + ART[p.art] + '</div>' +
+    return '<a class="ah-project" href="' + url(p.id) + '" aria-label="' + p.name + ' project">' +
+      '<div class="ah-project__media ah-fill-' + p.tint + '">' + ART[p.art] + '</div>' +
       '<div class="ah-project__body"><p class="ah-project__eyebrow">' + p.tag + '</p>' +
       '<div class="ah-project__head"><span class="ah-project__title">' + p.name + '</span></div>' +
       '<p class="ah-project__desc">' + p.oneLiner + '</p>' +
@@ -371,11 +351,11 @@
   }
 
   function home() {
-    return '<section class="ah-panel ah-panel--frame" id="home">' + header('home') +
+    return '<section class="ah-panel ah-panel--frame" id="home">' + header('home', true) +
       '<div class="ah-card ah-profile">' +
         '<span class="ah-status ah-profile__status">Open to new roles</span>' +
         '<div class="ah-profile__id"><div class="ah-avatar"><img src="' + BRAND.photo + '" alt="Ameen smiling and holding a pink retro phone to his ear"></div>' +
-          '<div><p class="ah-profile__name">Hi, I\'m Ameen</p></div></div>' +
+          '<div><p class="ah-profile__name">Hi, I\'m ' + NAME + '</p></div></div>' +
         '<h1 class="ah-profile__statement">Growth marketer. I find the segment, test the message and fix the funnel.</h1>' +
         '<p class="ah-profile__intro">I\'ve run lifecycle campaigns at TurboTax and direct mail at HelloFresh, and built marketing from zero at a hardware startup.</p>' +
         '<div class="ah-profile__actions"><a class="ah-btn ah-btn--primary" href="https://www.linkedin.com/in/ameenha/" target="_blank" rel="noopener">Connect on LinkedIn <span data-icon="arrow-up-right"></span></a>' +
@@ -392,7 +372,7 @@
           return '<a class="logo-link" href="#work" data-jump="w-' + w.id + '" aria-label="Jump to ' + n + ' experience"><img class="logo logo--' + n.toLowerCase() + '" src="' + BRAND[n] + '" alt="' + n + '"></a>';
         }).join('') +
       '</div></section>' +
-      '<section class="ah-panel" id="work" aria-labelledby="work-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="work-h">Work</h2></div>' +
+      '<section class="ah-panel" id="work" aria-labelledby="work-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="work-h">Marketing case studies</h2></div>' +
         '<div class="work-list">' + WORK.map(workCard).join('') + '</div></section>' +
       '<section class="ah-panel" id="projects" aria-labelledby="proj-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="proj-h">Projects & side quests</h2></div>' +
         '<div class="proj-grid">' + PROJECTS.map(projCard).join('') + '</div></section>' +
@@ -407,7 +387,7 @@
   }
 
   function nextCard(href, eyebrow, name, sub) {
-    return '<a class="ah-link-card ah-link-card--row next" href="#' + href + '"><span class="ah-chip-icon" data-icon="arrow-right"></span>' +
+    return '<a class="ah-link-card ah-link-card--row next" href="' + url(href) + '"><span class="ah-chip-icon" data-icon="arrow-right"></span>' +
       '<span class="ah-link-card__text"><span class="ah-link-card__sub">' + eyebrow + '</span><span class="ah-link-card__title">' + name + '</span>' +
       (sub ? '<span class="ah-link-card__sub">' + sub + '</span>' : '') + '</span>' +
       '<span class="ah-icon-btn ah-link-card__action" data-icon="chevron-right" aria-hidden="true"></span></a>';
@@ -418,13 +398,13 @@
     var nextName = n.id === 'turbotax' ? 'TurboTax' : n.co;
     return '<section class="ah-panel ah-panel--frame">' + header('work') +
       '<div class="ah-card cs-hero">' +
-        '<a class="ah-btn ah-btn--ghost ah-btn--sm back" href="#work"><span data-icon="arrow-right" style="transform:rotate(180deg)"></span>All work</a>' +
+        '<a class="ah-btn ah-btn--ghost ah-btn--sm back" href="/#work"><span data-icon="arrow-right" style="transform:rotate(180deg)"></span>All work</a>' +
         '<p class="ah-mono cs-label">' + w.co + ' · ' + w.role + ' · ' + w.dates + '</p>' +
-        '<h1 class="cs-title">' + w.head + '</h1>' +
+        '<h1 class="cs-title">' + w.head + '</h1><p class="cs-line">' + w.line + '</p>' +
       '</div></section>' +
       '<div class="results" aria-label="Results">' + w.results.map(resultTile).join('') + '</div>' +
-      '<section class="ah-panel" aria-labelledby="p-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="p-h">The problem</h2></div><div class="ah-card prose">' + w.problem + '</div></section>' +
-      '<section class="ah-panel" aria-labelledby="d-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="d-h">What I did</h2></div>' +
+      '<section class="ah-panel" aria-labelledby="p-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="p-h">' + SEO[w.id].problem + '</h2></div><div class="ah-card prose">' + w.problem + '</div></section>' +
+      '<section class="ah-panel" aria-labelledby="d-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="d-h">' + SEO[w.id].did + '</h2></div>' +
         w.did.map(function (d) { return '<div class="ah-card section-card prose"><h3>' + d.h + '</h3>' + d.html + '</div>'; }).join('') + '</section>' +
       '<section class="ah-panel" aria-labelledby="l-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="l-h">What I learned</h2></div><div class="ah-card prose">' + w.learned + '</div></section>' +
       '<section class="ah-panel" aria-labelledby="t-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="t-h">Tools</h2></div>' + tags(w.allTools) +
@@ -435,83 +415,25 @@
     var i = PROJECTS.indexOf(p), n = PROJECTS[(i + 1) % PROJECTS.length];
     return '<section class="ah-panel ah-panel--frame">' + header('projects') +
       '<div class="ah-card cs-hero">' +
-        '<a class="ah-btn ah-btn--ghost ah-btn--sm back" href="#projects"><span data-icon="arrow-right" style="transform:rotate(180deg)"></span>All projects</a>' +
+        '<a class="ah-btn ah-btn--ghost ah-btn--sm back" href="/#projects"><span data-icon="arrow-right" style="transform:rotate(180deg)"></span>All projects</a>' +
         '<p class="ah-mono cs-label">' + p.tags.join(' · ') + '</p>' +
         '<h1 class="cs-title">' + p.head + '</h1><p class="cs-line">' + p.line + '</p>' +
-        '<div class="ah-project__media ah-fill-' + p.tint + '" role="img" aria-label="Illustration for ' + p.name + '">' + ART[p.art] + '</div>' +
+        '<div class="ah-project__media ah-fill-' + p.tint + '">' + ART[p.art] + '</div>' +
       '</div></section>' +
       p.sections.map(function (s, k) { return '<section class="ah-panel" aria-labelledby="s' + k + '"><div class="ah-panel__head"><h2 class="ah-panel__title" id="s' + k + '">' + s.h + '</h2></div><div class="ah-card prose">' + s.html + '</div></section>'; }).join('') +
       '<section class="ah-panel" aria-labelledby="t-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="t-h">Tools</h2></div>' + tags(p.allTools) +
         nextCard(n.id, 'Next project', n.name, n.oneLiner) + '</section>';
   }
 
-  var view = document.getElementById('view');
-  var HOME_SECTIONS = { home: 1, work: 1, projects: 1 };
-  var current = null;
-
-  function setDock(key) {
-    document.querySelectorAll('.ah-dock__item').forEach(function (a) {
-      if (a.getAttribute('data-nav') === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-  }
-  function render(page) {
-    if (current === page) return false;
-    current = page;
-    var w = WORK.filter(function (x) { return x.id === page; })[0];
-    var p = PROJECTS.filter(function (x) { return x.id === page; })[0];
-    if (w) { view.innerHTML = caseStudy(w); document.title = w.title + ' – Ameen H.'; setDock('work'); }
-    else if (p) { view.innerHTML = project(p); document.title = p.title + ' – Ameen H.'; setDock('projects'); }
-    else { current = 'home'; view.innerHTML = home(); document.title = 'Ameen H. – Growth Marketer'; setDock('home'); }
-    view.style.animation = 'none'; void view.offsetWidth; view.style.animation = '';
-    Ameen.hydrate(view);
-    if (window.__hbInit) window.__hbInit(view);
-    return true;
-  }
-  function route() {
-    var h = (location.hash || '#home').slice(1);
-    if (h === 'contact') { if (!current) render('home'); return; }
-    if (HOME_SECTIONS[h]) {
-      var changed = render('home');
-      var el = document.getElementById(h);
-      if (h === 'home') window.scrollTo({ top: 0, behavior: changed ? 'auto' : 'smooth' });
-      else if (el) el.scrollIntoView({ behavior: changed ? 'auto' : 'smooth', block: 'start' });
-    } else {
-      render(h); window.scrollTo(0, 0);
-    }
-  }
-  document.addEventListener('click', function (e) {
-    var j = e.target.closest && e.target.closest('a[data-jump]');
-    if (j) {
-      var card = document.getElementById(j.getAttribute('data-jump'));
-      if (!card) return;
-      e.preventDefault();
-      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-      card.classList.remove('work--flash'); void card.offsetWidth; card.classList.add('work--flash');
-      setTimeout(function () { card.classList.remove('work--flash'); }, 1800);
-      return;
-    }
-    var a = e.target.closest && e.target.closest('a[href="#contact"]');
-    if (!a) return;
-    e.preventDefault();
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-  window.addEventListener('hashchange', route);
-  window.addEventListener('scroll', function () {
-    if (current !== 'home') return;
-    var key = 'home', y = window.innerHeight * 0.35;
-    ['work', 'projects', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < y) key = id; });
-    setDock(key);
-  }, { passive: true });
-
-  document.getElementById('copy-email').addEventListener('click', function () {
-    var addr = document.getElementById('email').textContent, done = document.getElementById('copied');
-    var show = function (msg) { done.textContent = msg; done.hidden = false; setTimeout(function () { done.hidden = true; }, 2000); };
-    var fallback = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('email')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected, press Ctrl+C'); };
-    try { navigator.clipboard.writeText(addr).then(function () { show('Copied'); }, fallback); } catch (err) { fallback(); }
+  // Links between related pages (wording lives in seo.mjs)
+  ENV.related.forEach(function (r) {
+    addTo(WORK.concat(PROJECTS), r[0], r[1], '<p class="related">' + r[2].replace(/@(\w+)/g, function (_, id) { return url(id); }) + '</p>');
   });
 
-  Ameen.hydrate(document.getElementById('contact'));
-  Ameen.hydrate(document.querySelector('.dock-wrap'));
-  route();
-})();
+  return {
+    home: home(),
+    pages: WORK.map(function (w) { return { id: w.id, kind: 'work', name: w.co, head: w.head, tile: w.tile, big: w.big, html: caseStudy(w) }; })
+      .concat(PROJECTS.map(function (p) { return { id: p.id, kind: 'projects', name: p.name, head: p.head, hero: p.art, html: project(p) }; })),
+    work: WORK
+  };
+})

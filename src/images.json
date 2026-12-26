@@ -1,0 +1,256 @@
+{
+ "brand": {
+  "photo": {
+   "src": "/assets/img/ameen-aamir-growth-marketer.webp",
+   "w": 240,
+   "h": 240
+  },
+  "BobaBud": {
+   "src": "/assets/img/bobabud-logo.webp",
+   "w": 405,
+   "h": 72
+  },
+  "Intuit": {
+   "src": "/assets/img/intuit-logo.webp",
+   "w": 339,
+   "h": 72
+  },
+  "HelloFresh": {
+   "src": "/assets/img/hellofresh-logo.webp",
+   "w": 222,
+   "h": 72
+  },
+  "Ricoh": {
+   "src": "/assets/img/ricoh-logo.webp",
+   "w": 401,
+   "h": 72
+  },
+  "ExplorerHop": {
+   "src": "/assets/img/explorerhop-logo.webp",
+   "w": 137,
+   "h": 120
+  },
+  "Rippel": {
+   "src": "/assets/img/rippel-logo.webp",
+   "w": 214,
+   "h": 72
+  },
+  "GoFleet": {
+   "src": "/assets/img/gofleet-logo.webp",
+   "w": 288,
+   "h": 72
+  },
+  "bobaLanding": {
+   "src": "/assets/img/bobabud-landing-page.webp",
+   "w": 1200,
+   "h": 744
+  },
+  "bobaMachine": {
+   "src": "/assets/img/bobabud-bubble-tea-machine.webp",
+   "w": 1200,
+   "h": 670
+  },
+  "hfMailer": {
+   "src": "/assets/img/hellofresh-direct-mail-voucher-cards.webp",
+   "w": 640,
+   "h": 480
+  },
+  "rippelApp": {
+   "src": "/assets/img/rippel-app-home-screen.webp",
+   "w": 554,
+   "h": 554
+  },
+  "mfHome": {
+   "src": "/assets/img/marifah-app-home.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfCatalog": {
+   "src": "/assets/img/marifah-app-catalog.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfLibrary": {
+   "src": "/assets/img/marifah-app-library.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfTitle": {
+   "src": "/assets/img/marifah-app-title.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfScroll": {
+   "src": "/assets/img/marifah-app-scroll.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfSwipe": {
+   "src": "/assets/img/marifah-app-swipe.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfListen": {
+   "src": "/assets/img/marifah-app-listen.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "mfHero": {
+   "src": "/assets/img/marifah-app-hero.webp",
+   "w": 1200,
+   "h": 750
+  },
+  "tjWelcome": {
+   "src": "/assets/img/tajdid-app-welcome.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjPrayer": {
+   "src": "/assets/img/tajdid-app-prayer.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjStarter": {
+   "src": "/assets/img/tajdid-app-starter.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjDay": {
+   "src": "/assets/img/tajdid-app-day.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjWeek": {
+   "src": "/assets/img/tajdid-app-week.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjMonth": {
+   "src": "/assets/img/tajdid-app-month.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjStats": {
+   "src": "/assets/img/tajdid-app-stats.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjDetail": {
+   "src": "/assets/img/tajdid-app-detail.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjAdd": {
+   "src": "/assets/img/tajdid-app-add.webp",
+   "w": 520,
+   "h": 1125
+  },
+  "tjHero": {
+   "src": "/assets/img/tajdid-app-hero.webp",
+   "w": 1200,
+   "h": 750
+  },
+  "sfWelcome": {
+   "src": "/assets/img/suffah-app-welcome.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfStory": {
+   "src": "/assets/img/suffah-app-story.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfBegin": {
+   "src": "/assets/img/suffah-app-begin.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfHome": {
+   "src": "/assets/img/suffah-app-home.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfPath": {
+   "src": "/assets/img/suffah-app-path.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfJourney": {
+   "src": "/assets/img/suffah-app-journey.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfLesson": {
+   "src": "/assets/img/suffah-app-lesson.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfQuiz": {
+   "src": "/assets/img/suffah-app-quiz.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfDone": {
+   "src": "/assets/img/suffah-app-done.webp",
+   "w": 520,
+   "h": 1164
+  },
+  "sfHero": {
+   "src": "/assets/img/suffah-app-hero.webp",
+   "w": 1200,
+   "h": 750
+  }
+ },
+ "logos": {
+  "mailerlite": {
+   "src": "/assets/img/tool-mailerlite.webp",
+   "w": 64,
+   "h": 64
+  },
+  "apollo": {
+   "src": "/assets/img/tool-apollo.webp",
+   "w": 64,
+   "h": 64
+  },
+  "powerpoint": {
+   "src": "/assets/img/tool-powerpoint.webp",
+   "w": 64,
+   "h": 62
+  },
+  "excel": {
+   "src": "/assets/img/tool-excel.webp",
+   "w": 62,
+   "h": 64
+  },
+  "zoominfo": {
+   "src": "/assets/img/tool-zoominfo.webp",
+   "w": 64,
+   "h": 64
+  },
+  "wrike": {
+   "src": "/assets/img/tool-wrike.webp",
+   "w": 64,
+   "h": 64
+  },
+  "publisher": {
+   "src": "/assets/img/tool-publisher.webp",
+   "w": 64,
+   "h": 58
+  },
+  "brevo": {
+   "src": "/assets/img/tool-brevo.webp",
+   "w": 64,
+   "h": 64
+  },
+  "teams": {
+   "src": "/assets/img/tool-teams.webp",
+   "w": 60,
+   "h": 64
+  },
+  "clarity": {
+   "src": "/assets/img/tool-clarity.webp",
+   "w": 64,
+   "h": 64
+  }
+ }
+}
