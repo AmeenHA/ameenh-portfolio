@@ -11,7 +11,7 @@ Ameen Aamir's portfolio. Vercel publishes the `site/` folder on every push to `m
 | Diagrams and screenshots | `src/viz.js` |
 | Footer and bottom menu | `src/shell.html` |
 | Styles | `src/site.css` |
-| Theme switch, clock, copy-email button | `src/client.js` |
+| Theme switch, copy-email button | `src/client.js` |
 
 - **New image:** add it to `site/assets/img/` with a descriptive name and list its size in `src/images.json`.
 - **Link-preview images:** run `python3 src/make_previews.py` after changing a headline or number.

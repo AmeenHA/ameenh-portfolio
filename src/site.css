@@ -683,10 +683,8 @@ tr:last-child td { border-bottom: 0; }
   .cs-hero, .foot { padding: 24px; }
   .cs-title { font-size: 30px; line-height: 34px; }
   .logos { padding: 20px; justify-content: flex-start; }
-  .ah-header__clock { display: block; }
   .ah-nav { display: none; }
   .ah-header { flex-wrap: nowrap; padding-left: 16px; gap: 8px; }
-  .ah-header__clock span { display: none; }
   .ah-header__social { gap: 6px; }
   .ah-header__social .ah-icon-btn { width: 40px; height: 44px; }
   .ah-dock__item .lbl { display: none; }
@@ -786,3 +784,5 @@ tr:last-child td { border-bottom: 0; }
   .swipe-pos { display: block; font: 500 13px/18px var(--font-sans); color: var(--ink-muted); margin-top: 2px; }
   .per__card { width: calc(100% - 4px); } .per__card .swipe-pos { text-align: center; margin-top: 6px; }
 }
+
+.ah-header__name { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/20px var(--font-sans); letter-spacing: -0.2px; color: var(--ink); text-decoration: none; white-space: nowrap; }

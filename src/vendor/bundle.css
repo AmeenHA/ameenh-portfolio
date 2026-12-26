@@ -113,8 +113,6 @@
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: var(--header-height); padding: 12px 12px 12px 20px; flex-wrap: wrap;
 }
-.ah-header__clock { font: 500 14px/21px var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.ah-header__clock span { color: var(--ink-muted); font-weight: 400; margin-left: 6px; }
 .ah-nav { display: flex; gap: 20px; flex-wrap: wrap; }
 .ah-nav a { color: var(--ink); text-decoration: none; font: 500 14px/21px var(--font-sans); }
 .ah-nav a:hover { color: var(--ink-muted); }

@@ -4,9 +4,10 @@
   var TB = function (todo, body) { return '<div class="todo-block"><span class="todo">TODO: ' + todo + '</span>' + (body ? '<p>' + body + '</p>' : '') + '</div>'; };
   var VIS = function (s) { return '<div class="visual-ph" role="note">TODO (visual): ' + s + '</div>'; };
   var ARR = '<span class="arr" data-icon="arrow-right" data-size="16"></span>';
-  var steps = function (list) {
+  // Numbered by default (for real sequences); pass true for items with no order
+  var steps = function (list, plain) {
     return '<div class="steps">' + list.map(function (s, i) {
-      return '<div class="ah-step"><span class="ah-step__num">' + String(i + 1).padStart(2, '0') + '</span><p class="ah-step__title">' + s[0] + '</p><p class="ah-step__sub">' + s[1] + '</p></div>';
+      return '<div class="ah-step">' + (plain ? '' : '<span class="ah-step__num">' + String(i + 1).padStart(2, '0') + '</span>') + '<p class="ah-step__title">' + s[0] + '</p><p class="ah-step__sub">' + s[1] + '</p></div>';
     }).join('') + '</div>';
   };
 
@@ -205,10 +206,10 @@
           '<ul><li><strong>Mission:</strong> help Muslims build a lasting daily connection with their deen, one bite-sized lesson at a time.</li><li><strong>Vision:</strong> a world where seeking Islamic knowledge is natural and habitual.</li></ul>' },
         { h: 'Who it\u2019s for', html: '<p>Three personas, each with a different reason they struggle to keep learning, and a different first path.</p>' },
         { h: 'Positioning', html: '<p>' + "I positioned Suffah as its own category, the daily Islamic micro-learning app, rather than \u201cDuolingo for Islam.\u201d It\u2019s also a stepping stone toward courses and books, never a replacement for them." + '</p>' +
-          steps([['Benefit', 'Leads: a daily step toward knowledge and closeness to Allah.'], ['Values', 'Leads: seeking knowledge is something the audience already cares about.'], ['Market', 'Supports: the daily Islamic micro-learning app.'], ['Process', 'Proof: structured paths, with lessons planned for scholar review.']]) +
+          steps([['Benefit', 'Leads: a daily step toward knowledge and closeness to Allah.'], ['Values', 'Leads: seeking knowledge is something the audience already cares about.'], ['Market', 'Supports: the daily Islamic micro-learning app.'], ['Process', 'Proof: structured paths, with lessons planned for scholar review.']], true) +
           '<p><strong>Tagline:</strong> \u201c1% more knowledgeable in Islam, every day.\u201d</p>' },
         { h: 'Product principles', html: '<p>Four rules shaped every screen. Three paths launch first: the 5 Pillars, Quranic Sciences and the Seerah.</p>' +
-          steps([['Digestible', 'Large visuals and at most 120 characters of text per card.'], ['Interactive', 'Swipe-through lessons that feel familiar to anyone used to social media.'], ['Habit-forming', 'A daily goal, progress dots and paths with checkpoints.'], ['Reinforced', 'Quizzes after every few cards: multiple choice, fill in the blank, matching and sequencing.']]) },
+          steps([['Digestible', 'Large visuals and at most 120 characters of text per card.'], ['Interactive', 'Swipe-through lessons that feel familiar to anyone used to social media.'], ['Habit-forming', 'A daily goal, progress dots and paths with checkpoints.'], ['Reinforced', 'Quizzes after every few cards: multiple choice, fill in the blank, matching and sequencing.']], true) },
         { h: 'Onboarding that builds belonging', html: '<p>Onboarding explains the name, shares a hadith on seeking knowledge, and invites users in: \u201cLet\u2019s begin this journey together, O Seeker of Knowledge.\u201d</p>' },
         { h: 'Paths and progress', html: '<p>Home brings you back to the path you\u2019re on and shows how consistent you\u2019ve been. Each path is a winding journey of short lessons, grouped into sections with a review at the end.</p>' },
         { h: 'Lessons and quizzes', html: '<p>' + "Each lesson is a few illustrated cards followed by quick checks. I also designed an original sound and haptics kit using only the daf and riq, so completing a lesson feels rewarding without music." + '</p>' },
@@ -247,7 +248,7 @@
           '<ul><li><strong>Mission:</strong> help Muslims build lasting habits through small, consistent deeds, and make returning always easier than quitting.</li><li><strong>Vision:</strong> a generation of Muslims whose faith grows steadily, one small deed at a time.</li></ul>' },
         { h: 'Who it’s for', html: '<p>I built three personas to decide what the app does and how it talks.</p>' },
         { h: 'Positioning', html: '<p>' + "My biggest decision was removing streaks, points and leaderboards entirely. Gamifying worship invites guilt and showing off, and no other habit app can credibly claim to have left them out. Four layers stack into one position:" + '</p>' +
-          steps([['Market', 'Who it’s for: the habit app for Muslims.'], ['Values', 'What it stands for: sincere growth, no gamification.'], ['Benefit', 'What you get: a habit you can always come back to.'], ['Proof', 'Why to believe it: Salah-centred days and Hijri habits.']]) +
+          steps([['Market', 'Who it’s for: the habit app for Muslims.'], ['Values', 'What it stands for: sincere growth, no gamification.'], ['Benefit', 'What you get: a habit you can always come back to.'], ['Proof', 'Why to believe it: Salah-centred days and Hijri habits.']], true) +
           '<p><strong>Tagline:</strong> “Habit-stacking for Muslims.” <strong>Promise:</strong> “Consistency in your deen, without the guilt.”</p>' },
         { h: 'Brand voice', html: '<p>A friend who’s on the same journey, not a coach yelling from the sidelines. The audience already feels guilty, so Tajdid never uses loss, shame or spiritual pressure.</p>' },
         { h: 'Getting started', html: '<p>New users set their location, choose how prayer times are calculated, pick a few starter habits and set reminders. Salah is already on the list, so day one is never empty.</p>' },
@@ -291,7 +292,7 @@
     var base = isHome ? '' : '/';
     var nav = [['home', 'Home'], ['work', 'Work'], ['projects', 'Projects'], ['contact', 'Contact']];
     return '<header class="ah-header">' +
-      '<div class="ah-header__clock" data-clock="America/Toronto"><span>Eastern Time</span></div>' +
+      '<a class="ah-header__name" href="' + (isHome ? '#home' : '/') + '">' + NAME + '</a>' +
       '<nav class="ah-nav" aria-label="Main">' + nav.map(function (n) { return '<a href="' + (n[0] === 'contact' ? '#contact' : n[0] === 'home' && !isHome ? '/' : base + '#' + n[0]) + '"' + (n[0] === current ? ' aria-current="page"' : '') + '>' + n[1] + '</a>'; }).join('') + '</nav>' +
       '<div class="ah-header__social"><a class="ah-icon-btn ah-icon-btn--raised" href="https://www.linkedin.com/in/ameenha/" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="ah-mono">in</span></a>' +
       '<a class="ah-icon-btn ah-icon-btn--raised" href="#contact" aria-label="Email"><span data-icon="mail"></span></a>' +

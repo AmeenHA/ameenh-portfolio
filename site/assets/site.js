@@ -1,4 +1,4 @@
-/* Browser behaviour: theme switch, clock, copy email, scrolling. Page content is already in the HTML. */
+/* Browser behaviour: theme switch, copy email, scrolling. Page content is already in the HTML. */
 (function () {
   var root = document.documentElement;
   var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
@@ -14,14 +14,6 @@
   }
   syncToggles();
   if (mq && mq.addEventListener) mq.addEventListener('change', syncToggles);
-
-  document.querySelectorAll('[data-clock]').forEach(function (el) {
-    var f = new Intl.DateTimeFormat('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true, timeZone: el.getAttribute('data-clock') });
-    var t = document.createTextNode('');
-    el.insertBefore(t, el.firstChild);
-    var tick = function () { t.nodeValue = f.format(new Date()); };
-    tick(); setInterval(tick, 1000);
-  });
 
   document.addEventListener('click', function (e) {
     var el = e.target.closest ? e.target : null;
