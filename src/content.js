@@ -68,7 +68,7 @@
     },
     {
       id: 'hellofresh', tile: 'moss', co: 'HelloFresh', role: 'Growth Marketing Specialist Co-op', dates: 'Sep 2022–Apr 2023', title: 'HelloFresh Case Study',
-      head: "Two months in, my manager left. I ran direct mail alone and lifted conversion 39%.",
+      head: "Two months in, my manager left. I took over direct mail and lifted conversion 39%.",
       line: "It was HelloFresh Canada’s biggest conversion channel. I took it from 0.18% to 0.25% across 15M+ pieces of mail.",
       big: ['+39%', 'direct mail conversion'],
       metrics: [['0.18% → 0.25%', 'conversion'], ['34k+', 'conversions'], ['97%', 'forecast accuracy']],
@@ -78,7 +78,7 @@
         { v: "97%", l: "accurate 90-day forecasts, 7 days after launch" },
         { v: "40+", l: "A/B tests on creative, audience and offer" }
       ],
-      problem: "<p>HelloFresh boomed during lockdown. Afterwards, conversion rates were falling and competitors were moving in. Direct mail was the company's biggest conversion channel in Canada, and two months into my contract my manager left. I ran the channel on my own from then on.</p>",
+      problem: "<p>HelloFresh boomed during lockdown. Afterwards, conversion rates were falling and competitors were moving in. Direct mail was the company's biggest conversion channel in Canada, and two months into my contract my manager left. I took over the channel from then on.</p>",
       did: [
         { h: 'Built a monthly test-and-learn cycle', html:
           '<p>I set up a Plan-Do-Check-Act loop:</p>' +
