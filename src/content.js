@@ -378,9 +378,9 @@
   var docs = function (n, t) { return '<div class="hd"><span class="hd__l"></span><span class="hd__l hd__l--s"></span><b>' + t + '</b><small>' + n + '</small></div>'; };
   var gfRow = function (cls, num, meta, n) { var b = ''; for (var i = 0; i < n; i++) b += '<i></i>'; return '<div class="hg ' + cls + '"><b>' + num + '</b><small>' + meta + '</small><span class="hg__bar">' + b + '</span></div>'; };
   var HERO = {
-    bobabud: '<img src="' + BRAND.heroBoba + '" alt="The BobaBud machine: a white kiosk with a touchscreen menu and a finished bubble tea in the pickup window">',
-    hellofresh: '<img src="' + BRAND.heroMailer + '" alt="HelloFresh Canada voucher card offering up to 10 free meals, with a random code">',
-    rippel: '<img src="' + BRAND.heroRippel + '" alt="A hand holding a phone with the Rippel app open, showing trending politicians and a Log a petition button">',
+    bobabud: '<picture><source media="(max-width: 640px)" srcset="' + BRAND.bobaMachine + '"><img src="' + BRAND.heroBoba + '" alt="The BobaBud machine: a white kiosk with a touchscreen menu and a finished bubble tea in the pickup window"></picture>',
+    hellofresh: '<picture><source media="(max-width: 640px)" srcset="' + BRAND.hfMailer + '"><img src="' + BRAND.heroMailer + '" alt="HelloFresh Canada voucher card offering up to 10 free meals, with a random code"></picture>',
+    rippel: '<picture><source media="(max-width: 640px)" srcset="' + BRAND.rippelApp + '"><img src="' + BRAND.heroRippel + '" alt="A hand holding a phone with the Rippel app open, showing trending politicians and a Log a petition button"></picture>',
     turbotax: '<p class="hv__cap">From the 13-touchpoint journey</p>' + note('Email', 'Last year\'s info carried over', 'First login of the season') + note('Push', 'You\'re halfway there', 'Return reaches 50% complete') + note('Push', 'Your refund estimate is waiting', '14 days with no activity'),
     ricoh: '<p class="hv__cap">Some of the 29 pieces</p><div class="hds">' + docs('5 made', 'Product decks') + docs('5 made', 'Use-case guides') + docs('4 made', 'Onboarding manuals') + docs('3 made', 'Competitive analyses') + '</div>',
     explorerhop: note('Before', 'One generic email', 'Sent to every school contact') + note('After · New prospects', 'The program that fits their role', 'e.g. financial literacy for economics heads') + note('After · Past customers', 'What to add next', 'Based on 3 years of purchases'),

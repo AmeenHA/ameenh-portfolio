@@ -22,6 +22,9 @@
     return '<div class="dots-row"><span class="dots-row__label">' + label + '</span><span class="dots" role="img" aria-label="' + label + '">' + s + '</span></div>';
   };
 
+  // Phone-only position note under swipeable cards, e.g. "1 of 3 · Swipe"
+  var pos = function (i, n) { return '<span class="swipe-pos">' + (i + 1) + ' of ' + n + (i < n - 1 ? ' · Swipe →' : '') + '</span>'; };
+
   var V = {};
   var shot = function (src, alt, cap, cls) { return '<figure class="shot' + (cls ? ' ' + cls : '') + '"><img src="' + src + '" alt="' + alt + '" loading="lazy"><figcaption>' + cap + '</figcaption></figure>'; };
 
@@ -305,22 +308,22 @@
     ['Insurance', 'SA', 'Sofia Alvarez', 'Risk and Underwriting Mgr', 'sun', ['Thin data to price fleet risk', 'Claims from preventable incidents', 'Fraudulent and disputed claims'], ['Price premiums on real driving data', 'Lower loss ratios and claim frequency', 'Speed up and verify claims'], ['Behavior telematics', 'Crash detection', 'Dashcam evidence']]
   ];
   V.gfPersonas = fig('The 5 buyer personas behind the messaging',
-    '<span class="per__hint">Scroll sideways to see all five</span><div class="per" tabindex="0" aria-label="Buyer personas">' + PERS.map(function (p) {
+    '<span class="per__hint">Scroll sideways to see all five</span><div class="per" tabindex="0" aria-label="Buyer personas">' + PERS.map(function (p, i) {
       var list = function (a) { return '<ul>' + a.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
       return '<div class="per__card" style="--pc:var(--' + p[4] + ')">' +
         '<span class="per__ind">' + p[0] + '</span>' +
         '<div class="per__who"><span class="per__av">' + p[1] + '</span><div><b>' + p[2] + '</b><small>' + p[3] + '</small></div></div>' +
         '<span class="per__h">Pain points</span>' + list(p[5]) +
         '<span class="per__h">Objectives</span>' + list(p[6]) +
-        '<div class="per__feat"><span class="per__h">GoFleet features</span><div class="per__chips">' + p[7].map(function (f) { return '<span>' + f + '</span>'; }).join('') + '</div></div>' +
+        '<div class="per__feat"><span class="per__h">GoFleet features</span><div class="per__chips">' + p[7].map(function (f) { return '<span>' + f + '</span>'; }).join('') + '</div></div>' + pos(i, PERS.length) +
       '</div>';
     }).join('') + '</div>', 'Each test varied one thing: which pain point or feature to lead with, which persona or industry to target, or when to reach out.');
 
   /* Marifah */
   ART.marifah = '<img src="' + BRAND.mfHero + '" alt="' + SEO.marifah.imageAlt + '">';
   var mfScreens = function (list, cls) {
-    return '<div class="screens screens--flat mf-rail' + (cls ? ' ' + cls : '') + '">' + list.map(function (s) {
-      return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + '</figcaption></figure>';
+    return '<div class="screens screens--flat mf-rail' + (cls ? ' ' + cls : '') + '">' + list.map(function (s, i) {
+      return '<figure class="screens__item"><img src="' + BRAND[s[0]] + '" alt="' + s[2] + '" loading="lazy"><figcaption>' + s[1] + pos(i, list.length) + '</figcaption></figure>';
     }).join('') + '</div>';
   };
   V.mfMarket = fig('From 11 million Muslims to 27,500 likely subscribers',
