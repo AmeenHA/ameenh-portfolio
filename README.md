@@ -17,4 +17,5 @@ Ameen Aamir's portfolio. Vercel publishes the `site/` folder on every push to `m
 - **Link-preview images:** run `python3 src/make_previews.py` after changing a headline or number.
 - **Changed a page's content?** Update its `updated` date in `src/seo.mjs`, so the sitemap stays honest.
 - **Changing a page address?** Add the old one to `redirects` (see `OLD_PATHS`) so existing links keep working.
+- **Boxes:** text never gets a box. A grey box is only for a chart or gallery, with at most one level of cards inside.
 - The build also writes `sitemap.xml`, `robots.txt`, `404.html` and `vercel.json`.

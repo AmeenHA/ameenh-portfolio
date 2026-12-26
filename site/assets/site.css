@@ -1055,3 +1055,56 @@ tr:last-child td { border-bottom: 0; }
 }
 
 .ah-header__name { display: inline-flex; align-items: center; min-height: 44px; font: 600 16px/20px var(--font-sans); letter-spacing: -0.2px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+
+/* ---------- Nesting rule: text has no box. A grey box is only for a chart or gallery, with at most one level of cards inside. ---------- */
+.ah-panel:not(#contact) { background: none; box-shadow: none; }
+.view > .ah-panel:not(.ah-panel--frame) { padding: 36px 32px 0; gap: 16px; }
+.view > .ah-panel:not(.ah-panel--frame) > .ah-panel__head { padding: 0; }
+.view .ah-panel__title { font: 500 26px/34px var(--font-sans); letter-spacing: -0.6px; }
+.view > .ah-panel > .ah-card.prose { background: none; box-shadow: none; border-radius: 0; padding: 0; margin: 0; max-width: none; }
+.view > .ah-panel > .ah-card.section-card + .ah-card.section-card { margin-top: 28px; }
+.view .prose > p, .view .prose > ul, .view .prose > ol { max-width: 64ch; }
+.view { padding-bottom: 40px; }
+.ah-panel--frame > .ah-card.cs-hero:not(.cs-hero--split) { background: none; box-shadow: none; padding: 16px 0 0; }
+.ah-panel.ah-panel--frame { padding-bottom: 0; }
+.results { padding: 0 32px; }
+.view .next { background: var(--shell); box-shadow: none; margin-top: 8px; }
+.view .next .ah-link-card__action { box-shadow: none; background: var(--surface); }
+/* Contact: one box */
+#contact.ah-panel { padding: 32px; }
+#contact .ah-card.foot { background: none; box-shadow: none; padding: 0; margin: 0; }
+.email-row code { background: var(--surface); }
+/* Hero diagrams sit straight on the company color */
+.cs-visual--turbotax, .cs-visual--ricoh, .cs-visual--explorerhop, .cs-visual--gofleet { background: none; padding: 0; border-radius: 0; overflow: visible; }
+/* Charts: cards directly on the grey, nothing boxed inside a card */
+.pp { gap: 22px; } .pp__lane, .gf { background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.pp__step, .gf--before .gf__steps li { background: var(--surface); box-shadow: none; }
+.pp__tag--me { background: var(--shell); box-shadow: none; } .pp__key { background: var(--surface); }
+.gfs { gap: 28px; } .gf__tag, .gf__meta { background: var(--surface); } .gf--before .gf__n { background: var(--shell); }
+.ab__win { background: none !important; padding-inline: 0 !important; } .ab__card .ab__win b, .ab__card .ab__win span:not(.ab__tag) { color: var(--ink) !important; }
+.tm__data { gap: 10px 16px; margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--line); } .tm__data div { background: none; padding: 0; }
+.per__feat { background: none; padding: 10px 0 0; border-radius: 0; border-top: 1px solid var(--line); }
+.per__chips span { background: var(--shell); box-shadow: none; }
+@media (max-width: 640px) {
+  .ah-panel.ah-panel--frame { padding: 0; }
+  .ah-panel--frame > .ah-header { padding: 0 0 8px 2px; }
+  .results { padding: 0; }
+  .view > .ah-panel:not(.ah-panel--frame) { padding: 32px 0 0; gap: 14px; }
+  .view .ah-panel__title { font-size: 23px; line-height: 30px; }
+  .viz { padding: 16px 14px; margin-inline: 0; }
+  #contact.ah-panel { padding: 22px 18px; }
+}
+
+/* Everything lines up on one content column */
+.view > .ah-card, .stats, #contact.ah-panel { margin-inline: 32px; }
+/* Homepage cards: one grey card, no panel behind it */
+.ah-card.ah-profile, .work, .ah-project, .cert { background: var(--shell); box-shadow: none; }
+.work .ah-tag, .work .ah-icon-btn, .ah-project .ah-icon-btn { background: var(--surface); box-shadow: none; }
+.view > .ah-card:has(.logos) { box-shadow: none; background: none; }
+.stats .ah-stat:not(.ah-stat--sun), .results .ah-stat:not(.ah-stat--lead) { background: var(--shell); box-shadow: none; }
+/* Chart tidy-ups */
+.ab__pair span { padding: 4px 0; } .ab__win em { background: var(--moss) !important; color: var(--on-chroma) !important; } .ab__pair .ab__lose em { background: var(--shell); color: var(--ink-muted); }
+.jm__path--branch { border: 0; border-left: 2px dashed var(--clay); border-radius: 0; padding: 0 0 0 14px; }
+@media (min-width: 641px) { .per { grid-auto-columns: calc((100% - 24px) / 3); } }
+@media (max-width: 640px) { .view > .ah-card, .stats, #contact.ah-panel { margin-inline: 0; } .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .stats .ah-stat { padding: 14px 10px; min-height: 104px; gap: 8px; } .stats .ah-stat__value { font-size: 27px; line-height: 30px; letter-spacing: -1px; } .stats .ah-stat__label { font-size: 12px; line-height: 16px; } }
+@media (max-width: 640px) { .cs-visual--hellofresh { background: none; height: 206px; } .cs-visual--hellofresh img { height: 206px; } }

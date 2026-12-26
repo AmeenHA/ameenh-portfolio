@@ -152,8 +152,8 @@
       lane('Conversion data', 'From the data warehouse', [['Write SQL script', 'Runs daily'], ['Run script against the data warehouse', 'Automated'], ['Copy results into the Excel sheet', 'Automated']]) +
       lane('Pre-conversion data', 'From Google Analytics 4', [['Create UTM tags', ''], ['Write Apps Script', ''], ['Pull data through the GA4 API', 'Automated'], ['Autofill the Excel sheet', 'Automated']]) +
       '<div class="pp__join"><span class="pp__arr pp__arr--down" data-icon="arrow-right" data-size="16" aria-hidden="true"></span><div class="layers__out tile-moss">Dashboard visuals update from both sheets</div></div>' +
-    '</div>' +
-    '<div class="dd__legend"><span><i class="pp__key"></i>Built by me</span><span><i class="pp__key pp__key--auto"></i>Runs automatically</span></div>');
+    '</div>'
+    );
 
   /* Ricoh */
   var arc = function (cx, cy, r, a0, a1) {
