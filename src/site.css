@@ -761,7 +761,7 @@ tr:last-child td { border-bottom: 0; }
   /* Photos: always show the whole picture */
   .cs-visual--bobabud, .cs-visual--hellofresh, .cs-visual--rippel { height: auto; padding: 0; }
   .cs-visual--bobabud { aspect-ratio: 1200 / 670; } .cs-visual--rippel { background: #000; height: 200px; }
-  .cs-visual--hellofresh { height: 200px; } .cs-visual--hellofresh img { position: static; width: auto; height: 184px; margin: 0 auto; border-radius: 10px; }
+  .cs-visual--hellofresh { height: 200px; align-items: center; justify-content: center; } .cs-visual--hellofresh img { position: static; display: block; width: auto; height: 184px; border-radius: 10px; }
   .cs-visual--hellofresh img, .cs-visual--rippel img { object-fit: contain; }
   .cs-visual--turbotax, .cs-visual--explorerhop { height: auto; padding-bottom: 14px; } .cs-visual--turbotax .hn:last-child, .cs-visual--explorerhop .hn:last-child , .cs-visual--turbotax small { display: none; }
   .cs-visual--ricoh { height: auto; } .cs-visual--ricoh .hd { min-height: 0; padding: 10px; } .cs-visual--ricoh .hd b { margin-top: 4px; } .cs-visual--ricoh .hd__l--s { display: none; }
