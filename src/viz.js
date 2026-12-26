@@ -341,12 +341,12 @@
         ['Clear, plain English', 'not academic', '“Tawakkul: trusting Allah after doing your part.”']].map(function (r) {
         return '<div class="mfv__row"><span class="mfv__we"><b>' + r[0] + '</b><small>' + r[1] + '</small></span><span class="mfv__say">' + r[2] + '</span></div>';
       }).join('') + '</div>');
-  V.mfTabs = mfScreens([['mfHome', 'Home', 'Home screen with a Continue reading card, a 30-day dot grid showing 22 of 30 days read, and a minutes-per-day chart'],
+  V.mfTabs = mfScreens([['mfHome', 'Home', 'Home screen with a Continue reading card and a 30-day dot grid showing 22 of 30 days read'],
     ['mfCatalog', 'Catalog', 'Catalog screen with a search bar, category filters and a row of tafsir titles'],
     ['mfLibrary', 'Library', 'Library screen with books in progress and shelves such as Favourites, Read later and Up next'],
     ['mfTitle', 'Title page', 'Title page for Purification of the Heart with its cover, category, length, chapter count and a Continue reading button']]);
-  V.mfModes = mfScreens([['mfScroll', 'Scroll', 'Scroll mode showing a chapter on envy as headed sections of short text'],
-    ['mfSwipe', 'Swipe', 'Swipe mode showing one idea about envy on a pink card with arrows to move between cards'],
+  V.mfModes = mfScreens([['mfScroll', 'Scroll', 'Scroll mode showing a chapter on envy as continuous text'],
+    ['mfSwipe', 'Swipe', 'Swipe mode showing one idea about envy on a single card with arrows to move between cards'],
     ['mfListen', 'Listen', 'Listen mode with the book cover, chapter progress, playback speed and play controls']], 'screens--3');
 
   /* Suffah */
@@ -358,20 +358,19 @@
       return '<div class="tjp__card"><span class="tjp__tag">First path: ' + p[4] + '</span><span class="tjp__name">' + p[0] + ', “' + p[1] + '”</span><span class="tjp__meta">' + p[2] + '</span><p class="tjp__pain">' + p[3] + '</p><p class="tjp__quote">“' + p[5] + '”</p></div>';
     }).join('') + '</div>';
   V.sfOnb = mfScreens([['sfWelcome', 'Welcome', 'Suffah welcome screen with the headline 1% more knowledgeable in Islam, every day'],
-    ['sfStory', 'What is Suffah?', 'Onboarding slide explaining that Suffah is named after the first classroom, with a photo of old Madinah'],
-    ['sfBegin', 'Begin', 'Onboarding screen reading Let’s begin this journey together, O Seeker of Knowledge']], 'screens--3');
-  V.sfPaths = mfScreens([['sfHome', 'Home', 'Home screen greeting the user, with a Continue card for The Rashidun path and a daily reminder quote'],
-    ['sfPath', 'Path intro', 'Path intro for Stories of the Prophets with 12 units, about 5 minutes per lesson and a list of what you’ll learn'],
+    ['sfStory', 'What is Suffah?', 'Onboarding screen explaining that Suffah is named after the first classroom, with a scene of old Madinah and a hadith on seeking knowledge'],
+    ['sfChoose', 'Choose a path', 'Onboarding screen asking the user to start with one path: Stories of the Prophets, Tafsir of Juz Amma or The Rashidun']], 'screens--3');
+  V.sfPaths = mfScreens([['sfHome', 'Home', 'Home screen greeting the user, with a week of progress dots, a Continue card for The Rashidun path and a daily reminder'],
+    ['sfPath', 'Path intro', 'Path intro for Stories of the Prophets with 12 units, 60 lessons, about 5 minutes per lesson and a list of what you’ll learn'],
     ['sfJourney', 'Lesson journey', 'Winding lesson journey for The Rashidun with three lessons done and the next lesson ready to start']], 'screens--3');
   V.sfLessons = mfScreens([['sfLesson', 'Lesson', 'Lesson card showing how scattered pieces of the Quran were gathered into one copy, with one line of text'],
     ['sfQuiz', 'Quiz', 'Multiple choice quiz with the correct answer highlighted and a short explanation'],
-    ['sfDone', 'Lesson complete', 'Lesson complete screen with a lime star, plus 20 XP and progress through the section']], 'screens--3');
+    ['sfDone', 'Lesson complete', 'Lesson complete screen with a large checkmark, 20 XP earned, 100% accuracy and the time taken']], 'screens--3');
   V.sfRevisions = fig('Round 1 feedback, and what I changed',
     '<div class="mfv">' + [['Testers didn’t know what “Suffah” meant', 'Added a “What is Suffah?” story and a hadith on seeking knowledge to onboarding.'],
-      ['The app didn’t feel like being part of something bigger', 'A new Begin screen welcomes each user as a “Seeker of Knowledge.”'],
+      ['The app didn’t feel like being part of something bigger', 'Onboarding now ties each lesson back to the first students of Islam, who learned on the Suffah in Madinah.'],
       ['The home page felt too big and cluttered', 'Shrank titles, cards and spacing, and redesigned the Continue cards and greeting.'],
-      ['The app lacked a memorable identity', 'New logo, colour-coded path tiles and completion animations across the app.'],
-      ['The app\u2019s name barely appeared anywhere', 'Added \u201cWelcome to Suffah\u201d under the greeting on Home.']].map(function (r) {
+      ['The app lacked a memorable identity', 'New logo, colour-coded path tiles and completion animations across the app.']].map(function (r) {
       return '<div class="mfv__row"><span class="mfv__we"><small>Tester feedback</small><b>' + r[0] + '</b></span><span class="mfv__say">' + r[1] + '</span></div>';
     }).join('') + '</div>');
 
@@ -429,7 +428,7 @@
   addTo(WORK, 'gofleet', 'Extended the funnel from 3 stages to 5', V.gfFunnels);
   addTo(WORK, 'gofleet', 'Tested messaging, audience and timing', V.gfPersonas);
   addTo(PROJECTS, 'suffah', 'Who it\u2019s for', V.sfPersonas);
-  addTo(PROJECTS, 'suffah', 'Onboarding that builds belonging', V.sfOnb);
+  addTo(PROJECTS, 'suffah', 'Onboarding that gets to the first lesson', V.sfOnb);
   addTo(PROJECTS, 'suffah', 'Paths and progress', V.sfPaths);
   addTo(PROJECTS, 'suffah', 'Lessons and quizzes', V.sfLessons);
   addTo(PROJECTS, 'suffah', 'Testing and what changed', V.sfRevisions);

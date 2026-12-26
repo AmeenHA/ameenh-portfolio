@@ -61,44 +61,44 @@
    "h": 554
   },
   "mfHome": {
-   "src": "/assets/img/marifah-app-home.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-home.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfCatalog": {
-   "src": "/assets/img/marifah-app-catalog.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-catalog.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfLibrary": {
-   "src": "/assets/img/marifah-app-library.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-library.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfTitle": {
-   "src": "/assets/img/marifah-app-title.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-title.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfScroll": {
-   "src": "/assets/img/marifah-app-scroll.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-scroll.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfSwipe": {
-   "src": "/assets/img/marifah-app-swipe.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-swipe.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfListen": {
-   "src": "/assets/img/marifah-app-listen.webp",
-   "w": 520,
-   "h": 1125
+   "src": "/assets/img/marifah-screen-listen.webp",
+   "w": 640,
+   "h": 1385
   },
   "mfHero": {
-   "src": "/assets/img/marifah-app-hero.webp",
-   "w": 1200,
-   "h": 750
+   "src": "/assets/img/marifah-screens-hero.webp",
+   "w": 1600,
+   "h": 1000
   },
   "tjWelcome": {
    "src": "/assets/img/tajdid-app-welcome.webp",
@@ -151,54 +151,49 @@
    "h": 750
   },
   "sfWelcome": {
-   "src": "/assets/img/suffah-app-welcome.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-welcome.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfStory": {
-   "src": "/assets/img/suffah-app-story.webp",
-   "w": 520,
-   "h": 1164
-  },
-  "sfBegin": {
-   "src": "/assets/img/suffah-app-begin.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-story.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfHome": {
-   "src": "/assets/img/suffah-app-home.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-home.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfPath": {
-   "src": "/assets/img/suffah-app-path.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-path.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfJourney": {
-   "src": "/assets/img/suffah-app-journey.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-journey.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfLesson": {
-   "src": "/assets/img/suffah-app-lesson.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-lesson.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfQuiz": {
-   "src": "/assets/img/suffah-app-quiz.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-quiz.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfDone": {
-   "src": "/assets/img/suffah-app-done.webp",
-   "w": 520,
-   "h": 1164
+   "src": "/assets/img/suffah-screen-done.webp",
+   "w": 640,
+   "h": 1433
   },
   "sfHero": {
-   "src": "/assets/img/suffah-app-hero.webp",
-   "w": 1200,
-   "h": 750
+   "src": "/assets/img/suffah-screens-hero.webp",
+   "w": 1600,
+   "h": 1000
   },
   "heroBoba": {
    "src": "/assets/img/bobabud-bubble-tea-machine-closeup.webp",
@@ -214,6 +209,11 @@
    "src": "/assets/img/rippel-app-on-phone.webp",
    "w": 345,
    "h": 481
+  },
+  "sfChoose": {
+   "src": "/assets/img/suffah-screen-choose.webp",
+   "w": 640,
+   "h": 1433
   }
  },
  "logos": {
