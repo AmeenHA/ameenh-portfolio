@@ -14,15 +14,14 @@
     {
       id: 'bobabud', tile: 'violet', co: 'BobaBud', role: 'Marketing & Operations Lead', dates: 'Nov 2024–Present', title: 'BobaBud Case Study',
       head: 'Took a boba tea machine from prototype to beta, with zero marketing budget',
-      line: 'Built marketing, revenue ops and compliance from scratch at a pre-launch hardware startup.',
+      line: "When I joined, there were no customers, no pricing and no regulatory sign-off. I was the only marketer.",
       big: ['23%', 'waitlist conversion'],
       metrics: [['23%', 'waitlist conversion from email (up from 16%)'], ['11%', 'of demos closed for beta']],
       tools: ['Framer', 'MailerLite', 'Apollo', 'Google Analytics'],
       results: [
-        { v: '23%', l: 'of website visitors from email joined the waitlist (up from 16%)' },
-        { v: '11%', l: 'of product demos closed for beta' },
-        { v: '17', l: 'A/B tests' },
-        { v: '3,200+', l: 'website visitors' }
+        { v: "23%", l: "of visitors from email joined the waitlist, up from 16%" },
+        { v: "11%", l: "of product demos closed for beta" },
+        { v: "3,200+", l: "website visitors" }
       ],
       problem: '<p>BobaBud is a fully automated bubble tea machine, one of the first in Canada. When I joined, it was a working prototype with no customers, no pricing and no regulatory sign-off. The founding engineer built the machine; I built everything needed to sell it.</p>',
       did: [
@@ -43,16 +42,15 @@
     },
     {
       id: 'turbotax', tile: 'sky', co: 'Intuit', role: 'Lifecycle Marketing Co-op', dates: 'May–Aug 2023', title: 'TurboTax Case Study', nextName: 'TurboTax',
-      head: 'Boosted late-season TurboTax filings 12% with a 9-segment win-back journey',
-      line: 'Redesigned the email and in-app journey that brings lapsed filers back, with Gen Z as the priority.',
+      head: "Newer tools were winning younger tax filers. I built TurboTax’s win-back journey.",
+      line: "I split filers into 9 segments and rebuilt the lifecycle emails and notifications. Gen Z ended up our best-retained segment.",
       big: ['+12%', 'late-season filings'],
       metrics: [['+12%', 'late-season filings'], ['+18%', 'CTR'], ['87%', 'Gen Z retention']],
       tools: ['Twilio Segment', 'Figma', 'Adobe Workfront', 'Miro'],
       results: [
-        { v: '+12%', l: 'late-season filings, year over year' },
-        { v: '+18%', l: 'click-through rate' },
-        { v: '87%', l: 'Gen Z retention (highest of any segment)' },
-        { v: '81%', l: 'average retention of filers from the previous year' }
+        { v: "87%", l: "Gen Z retention, vs. 81% on average" },
+        { v: "+12%", l: "late-season filings, year over year" },
+        { v: "+18%", l: "click-through rate" }
       ],
       problem: '<p>TurboTax leads Canadian tax software, but its core users skew millennial and older. Newer tools like Wealthsimple Tax were winning younger filers, and the existing win-back emails were the same for everyone. My journey targeted the filers who miss the April 30 deadline and file over the summer.</p>',
       did: [
@@ -69,16 +67,15 @@
     },
     {
       id: 'hellofresh', tile: 'moss', co: 'HelloFresh', role: 'Growth Marketing Specialist Co-op', dates: 'Sep 2022–Apr 2023', title: 'HelloFresh Case Study',
-      head: 'Lifted direct mail conversion 39% across 15M+ pieces of mail',
-      line: "Ran HelloFresh Canada's largest conversion channel on my own after my manager left, testing every month.",
+      head: "Two months in, my manager left. I ran direct mail alone and lifted conversion 39%.",
+      line: "It was HelloFresh Canada’s biggest conversion channel. I took it from 0.18% to 0.25% across 15M+ pieces of mail.",
       big: ['+39%', 'direct mail conversion'],
       metrics: [['0.18% → 0.25%', 'conversion'], ['34k+', 'conversions'], ['97%', 'forecast accuracy']],
       tools: ['SQL', 'Tableau', 'Apps Script', 'Google Analytics'],
       results: [
-        { v: '0.18% → 0.25%', l: 'conversion rate' },
-        { v: '34k+', l: 'conversions' },
-        { v: '40+', l: 'A/B tests' },
-        { v: '97%', l: 'accuracy forecasting 30-, 60- and 90-day conversions, 7 days after launch' }
+        { v: "34k+", l: "conversions" },
+        { v: "97%", l: "accurate 90-day forecasts, 7 days after launch" },
+        { v: "40+", l: "A/B tests on creative, audience and offer" }
       ],
       problem: "<p>HelloFresh boomed during lockdown. Afterwards, conversion rates were falling and competitors were moving in. Direct mail was the company's biggest conversion channel in Canada, and two months into my contract my manager left. I ran the channel on my own from then on.</p>",
       did: [
@@ -101,16 +98,15 @@
     },
     {
       id: 'ricoh', tile: 'rose', co: 'Ricoh', role: 'Product Marketing Specialist Co-op', dates: 'May–Aug 2022', title: 'Ricoh Case Study',
-      head: 'Doubled inbound lead qualification with persona-built sales content',
-      line: 'Built 29 sales enablement and product marketing assets across all three stages of the inbound flywheel.',
+      head: "Ricoh didn’t have a lead problem. It had a content problem.",
+      line: "I built 29 sales enablement pieces, tailored by persona and industry. The share of leads that qualified more than doubled.",
       big: ['11%', 'qualified, up from 5%'],
       metrics: [['5% → 11%', 'qualification rate'], ['+21%', 'lead capture'], ['1-in-20 → 1-in-5', 'client testimonials']],
       tools: ['PowerPoint', 'Publisher', 'Wrike'],
       results: [
-        { v: '5% → 11%', l: 'qualification rate' },
-        { v: '+21%', l: 'inbound lead capture' },
-        { v: '1-in-20 → 1-in-5', l: 'clients willing to give a testimonial, referral or case study' },
-        { v: '29', l: 'assets shipped' }
+        { v: "11%", l: "of inbound leads qualified, up from 5%" },
+        { v: "+21%", l: "inbound lead capture" },
+        { v: "1 in 5", l: "clients willing to vouch for us, up from 1 in 20" }
       ],
       problem: '<p>Ricoh sells a huge range of products, but had little sales content to explain them. Marketing made collateral only when a prospect asked for it, so responses were slow, deals stalled and customers had little help after onboarding.</p>',
       did: [
@@ -125,16 +121,15 @@
     },
     {
       id: 'explorerhop', tile: 'lilac', co: 'ExplorerHop', role: 'Go-to-Market Strategist Co-op', dates: 'Sep 2021–Apr 2022', title: 'ExplorerHop Case Study',
-      head: 'Hit 103% of enrollment target using email alone',
-      line: 'Replaced one-size-fits-all newsletters with segmented, persona-based campaigns for 18 education programs.',
+      head: "Almost no budget and only email. I still beat the enrollment target.",
+      line: "I replaced one generic email with segmented campaigns, built on data we already had.",
       big: ['103%', 'of enrollment target'],
       metrics: [['103%', 'of enrollment target'], ['+23%', 'conversions'], ['4', 'private school deals closed']],
       tools: ['HubSpot', 'Canva', 'Excel'],
       results: [
-        { v: '103%', l: 'of enrollment target' },
-        { v: '+23%', l: 'conversions' },
-        { v: '4', l: 'private school deals closed' },
-        { v: '32', l: 'A/B tests' }
+        { v: "103%", l: "of enrollment target" },
+        { v: "+23%", l: "conversions" },
+        { v: "4", l: "private school deals closed" }
       ],
       problem: '<p>ExplorerHop licenses financial literacy and skills programs to Canadian schools, with some programs sold directly to families. Its catalog was growing, but marketing was one generic newsletter to past customers and one generic cold email to scraped school contacts. The budget was close to zero, so email was my only channel.</p>',
       did: [
@@ -150,16 +145,15 @@
     },
     {
       id: 'rippel', tile: 'aqua', co: 'Rippel', role: 'Marketing Research Specialist Co-op', dates: 'May–Aug 2021', title: 'Rippel Case Study',
-      head: 'Validated a civic tech app with 61 interviews, then built a 4,000-person waitlist',
-      line: 'Interviewed MPs, advocates and citizens to sharpen positioning, then turned those relationships into launch momentum.',
+      head: "Six MPs endorsed our app before it launched",
+      line: "I interviewed lawmakers and citizens to test the idea, then turned those conversations into a waitlist.",
       big: ['4,000+', 'waitlist signups'],
       metrics: [['61', 'interviews'], ['6', 'MP endorsements'], ['4,000+', 'waitlist signups']],
       tools: ['Excel', 'PowerPoint', 'Brevo', 'Canva'],
       results: [
-        { v: '61', l: 'validation interviews' },
-        { v: '6', l: 'MP endorsements' },
-        { v: '5', l: 'campus ambassador programs' },
-        { v: '4,000+', l: 'waitlist signups' }
+        { v: "4,000+", l: "waitlist signups" },
+        { v: "61", l: "validation interviews" },
+        { v: "8", l: "local organizations signed on for the beta" }
       ],
       problem: '<p>Rippel was a pre-launch app meant to connect Canadians directly with their elected representatives, without the noise of general social media. The team was the founder, one developer and me. My job: check that the product solved real problems before launch, then build launch momentum.</p>',
       did: [
@@ -177,15 +171,14 @@
     {
       id: 'gofleet', tile: 'mint', co: 'GoFleet', role: 'Demand Generation Specialist Co-op', dates: 'Sep–Dec 2020', title: 'GoFleet Case Study',
       head: 'Nearly tripled lead qualification by slowing the sales cycle down',
-      line: 'Rebuilt a cold-call-only process into a 5-stage nurture funnel for B2B fleet telematics.',
+      line: "Cold calls were rushing buyers. I gave them 3 more weeks and a 5-stage lead nurturing funnel.",
       big: ['2.9x', 'lead qualification'],
       metrics: [['0.8% → 2.3%', 'qualified (2.9x)'], ['$50k', 'pipeline'], ['16', 'prospects at quote stage']],
       tools: ['ZoomInfo', 'Zoho CRM', 'Zoho Campaigns'],
       results: [
-        { v: '0.8% → 2.3%', l: 'of leads qualified to quote stage (2.9x)' },
-        { v: '$50k', l: 'sales pipeline' },
-        { v: '16', l: 'prospects at quote stage' },
-        { v: '24', l: 'A/B tests' }
+        { v: "2.9x", l: "lead qualification, from 0.8% to 2.3%" },
+        { v: "$50k", l: "sales pipeline" },
+        { v: "16", l: "prospects at quote stage" }
       ],
       problem: '<p>GoFleet sells GPS tracking and telematics to companies with vehicle fleets. Sales relied only on cold calls and tried to close in about 4 weeks. For a product that is expensive to switch to, that rushed buyers before they were convinced.</p>',
       did: [
@@ -201,10 +194,10 @@
 
   var PROJECTS = [
     {
-      id: 'suffah', tint: 'moss-tint', name: 'Suffah', tag: 'Startup \u00b7 Product & Brand', tags: ['Startup', 'Product Strategy', 'Branding', 'UI Design', 'In beta testing'], title: 'Suffah',
+      id: 'suffah', tint: 'moss-tint', name: 'Suffah', tag: 'Startup \u00b7 Product & Brand', tags: ['Co-founder', 'Positioning', 'Branding', 'UI Design', 'In beta testing'], title: 'Suffah',
       oneLiner: 'Bite-sized Islamic lessons, five minutes a day',
       head: 'Suffah: making Islamic learning a five-minute daily habit',
-      line: 'A startup I co-founded with two partners. I shaped the product, built the brand and positioning, and designed the app we put in front of testers.',
+      line: "I co-founded it, positioned it as its own category, then redesigned it around what our first testers told us.",
       art: 'suffah',
       sections: [
         { h: 'The idea', html: '<p>' + "The name comes from al-Suffah, the platform in the Prophet\u2019s ﷺ mosque in Madinah where the first students of Islam lived and learned." + '</p>' +
@@ -224,10 +217,10 @@
       allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
     },
     {
-      id: 'marifah', tint: 'moss-tint', name: 'Marifah', tag: 'Product & UI Design', tags: ['Product Strategy', 'UI Design', 'Concept'], title: 'Marifah',
+      id: 'marifah', tint: 'moss-tint', name: 'Marifah', tag: 'Product & UI Design', tags: ['Market sizing', 'Positioning', 'UI Design', 'Concept'], title: 'Marifah',
       oneLiner: 'Full Islamic books you can scroll, swipe or listen to',
       head: 'Marifah: 1,400 years of Islamic literature, 20 minutes a day',
-      line: 'My own app concept. I came up with the idea, sized the market, wrote the positioning and designed every screen.',
+      line: "Before designing a single screen, I sized the market: about 27,500 likely subscribers across four countries.",
       art: 'marifah',
       sections: [
         { h: 'The idea', html: '<p>' + "Plenty of English-speaking Muslims want to read more Islamic books, but buying a shelf is expensive and it is hard to know where to start. Marifah puts full Islamic books, classic and contemporary, in one app, and lets you read each one by scrolling, swiping or listening, so 20 minutes a day becomes a habit." + '</p>' +
@@ -243,10 +236,10 @@
       allTools: ['Claude Design', 'Google Docs', 'Google Sheets']
     },
     {
-      id: 'tajdid', tint: 'moss-tint', name: 'Tajdid', tag: 'Product & Brand Strategy', tags: ['Product Strategy', 'Branding', 'UI Design', 'Pre-launch'], title: 'Tajdid',
+      id: 'tajdid', tint: 'moss-tint', name: 'Tajdid', tag: 'Product & Brand Strategy', tags: ['Positioning', 'Branding', 'UI Design', 'Pre-launch'], title: 'Tajdid',
       oneLiner: 'An Islamic habit app with no streaks, built around Salah',
       head: 'Tajdid: an Islamic habit app where coming back is easier than quitting',
-      line: 'My own app. I came up with the idea, built the brand and positioning, planned the launch and designed every screen.',
+      line: "Streaks can make people quit the day they break one. I positioned Tajdid without them, then built the brand and app around that.",
       art: 'tajdid',
       sections: [
         { h: 'The idea', html: '<p>' + "Tajdid means revival in Arabic. The name comes from a verse about change starting within: “Allah will not change the condition of a people until they change what is within themselves” (Ra’d 13:11)." + '</p>' +
@@ -356,22 +349,22 @@
         '<span class="ah-status ah-profile__status">Open to new roles</span>' +
         '<div class="ah-profile__id"><div class="ah-avatar"><img src="' + BRAND.photo + '" alt="Ameen smiling and holding a pink retro phone to his ear"></div>' +
           '<div><p class="ah-profile__name">Hi, I\'m ' + NAME + '</p></div></div>' +
-        '<h1 class="ah-profile__statement">Growth marketer. I find the segment, test the message and fix the funnel.</h1>' +
-        '<p class="ah-profile__intro">I\'ve run lifecycle campaigns at TurboTax and direct mail at HelloFresh, and built marketing from zero at a hardware startup.</p>' +
-        '<div class="ah-profile__actions"><a class="ah-btn ah-btn--primary" href="https://www.linkedin.com/in/ameenha/" target="_blank" rel="noopener">Connect on LinkedIn <span data-icon="arrow-up-right"></span></a>' +
-        '<a class="ah-btn ah-btn--secondary" href="#contact"><span data-icon="mail"></span>Email me</a></div>' +
+        '<h1 class="ah-profile__statement">Growth marketer. I lifted HelloFresh Canada\'s direct mail conversion 39% and TurboTax\'s late-season filings 12%.</h1>' +
+        '<p class="ah-profile__intro">I find the segment, test the message and fix the funnel.</p>' +
+        '<div class="ah-profile__actions"><a class="ah-btn ah-btn--primary" href="#work">See my work <span data-icon="arrow-right" class="ic-down"></span></a>' +
+        '<a class="ah-btn ah-btn--secondary" href="https://www.linkedin.com/in/ameenha/" target="_blank" rel="noopener">LinkedIn <span data-icon="arrow-up-right"></span></a></div>' +
       '</div></section>' +
-      '<div class="stats" aria-label="Highlights">' +
-        '<div class="ah-stat"><div class="ah-stat__label"><span>Industries, B2B and B2C</span></div><div class="ah-stat__value">7</div></div>' +
-        '<div class="ah-stat ah-stat--sun"><div class="ah-stat__label"><span>A/B tests run</span></div><div class="ah-stat__value">100+</div></div>' +
-        '<div class="ah-stat"><div class="ah-stat__label"><span>Conversions driven at HelloFresh alone</span></div><div class="ah-stat__value">34k+</div></div>' +
-      '</div>' +
       '<section class="ah-card" aria-label="Companies I\'ve worked with" style="padding:0"><div class="logos">' +
         ['BobaBud', 'Intuit', 'HelloFresh', 'Ricoh', 'ExplorerHop', 'Rippel', 'GoFleet'].map(function (n) {
           var w = WORK.filter(function (x) { return x.co === n; })[0];
           return '<a class="logo-link" href="#work" data-jump="w-' + w.id + '" aria-label="Jump to ' + n + ' experience"><img class="logo logo--' + n.toLowerCase() + '" src="' + BRAND[n] + '" alt="' + n + '"></a>';
         }).join('') +
       '</div></section>' +
+      '<div class="stats" aria-label="Highlights">' +
+        '<div class="ah-stat"><div class="ah-stat__label"><span>Industries, B2B and B2C</span></div><div class="ah-stat__value">7</div></div>' +
+        '<div class="ah-stat ah-stat--sun"><div class="ah-stat__label"><span>A/B tests run</span></div><div class="ah-stat__value">100+</div></div>' +
+        '<div class="ah-stat"><div class="ah-stat__label"><span>Conversions driven at HelloFresh alone</span></div><div class="ah-stat__value">34k+</div></div>' +
+      '</div>' +
       '<section class="ah-panel" id="work" aria-labelledby="work-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="work-h">Marketing case studies</h2></div>' +
         '<div class="work-list">' + WORK.map(workCard).join('') + '</div></section>' +
       '<section class="ah-panel" id="projects" aria-labelledby="proj-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="proj-h">Projects & side quests</h2></div>' +
@@ -380,9 +373,23 @@
         '<div class="certs">' + CERTS.map(certTile).join('') + '</div></section>';
   }
 
+  // Top-of-page visual for each case study. Photos where we have them; small diagrams of real facts where we don't.
+  var note = function (kind, t, sub) { return '<div class="hn"><span class="hn__k">' + kind + '</span><b>' + t + '</b><small>' + sub + '</small></div>'; };
+  var docs = function (n, t) { return '<div class="hd"><span class="hd__l"></span><span class="hd__l hd__l--s"></span><b>' + t + '</b><small>' + n + '</small></div>'; };
+  var gfRow = function (cls, num, meta, n) { var b = ''; for (var i = 0; i < n; i++) b += '<i></i>'; return '<div class="hg ' + cls + '"><b>' + num + '</b><small>' + meta + '</small><span class="hg__bar">' + b + '</span></div>'; };
+  var HERO = {
+    bobabud: '<img src="' + BRAND.heroBoba + '" alt="The BobaBud machine: a white kiosk with a touchscreen menu and a finished bubble tea in the pickup window">',
+    hellofresh: '<img src="' + BRAND.heroMailer + '" alt="HelloFresh Canada voucher card offering up to 10 free meals, with a random code">',
+    rippel: '<img src="' + BRAND.heroRippel + '" alt="A hand holding a phone with the Rippel app open, showing trending politicians and a Log a petition button">',
+    turbotax: '<p class="hv__cap">From the 13-touchpoint journey</p>' + note('Email', 'Last year\'s info carried over', 'First login of the season') + note('Push', 'You\'re halfway there', 'Return reaches 50% complete') + note('Push', 'Your refund estimate is waiting', '14 days with no activity'),
+    ricoh: '<p class="hv__cap">Some of the 29 pieces</p><div class="hds">' + docs('5 made', 'Product decks') + docs('5 made', 'Use-case guides') + docs('4 made', 'Onboarding manuals') + docs('3 made', 'Competitive analyses') + '</div>',
+    explorerhop: note('Before', 'One generic email', 'Sent to every school contact') + note('After · New prospects', 'The program that fits their role', 'e.g. financial literacy for economics heads') + note('After · Past customers', 'What to add next', 'Based on 3 years of purchases'),
+    gofleet: '<p class="hv__cap">Leads qualified to quote stage</p>' + gfRow('hg--before', '0.8%', 'Cold calls · 3 stages · 4 weeks', 3) + gfRow('hg--after', '2.3%', 'Nurture funnel · 5 stages · 7 weeks', 5)
+  };
+
   function resultTile(r, i) {
     var long = r.v.length > 6;
-    return '<div class="ah-stat ah-stat--stack' + (i === 0 ? ' ah-stat--sun' : '') + '"><div class="ah-stat__value' + (long ? ' sm' : '') + '">' + r.v + '</div>' +
+    return '<div class="ah-stat ah-stat--stack' + (i === 0 ? ' ah-stat--lead' : '') + '"><div class="ah-stat__value' + (long ? ' sm' : '') + '">' + r.v + '</div>' +
       '<div class="ah-stat__label">' + r.l + (r.todo ? '<br>' + T(r.todo) : '') + '</div></div>';
   }
 
@@ -397,12 +404,13 @@
     var i = WORK.indexOf(w), n = WORK[(i + 1) % WORK.length];
     var nextName = n.id === 'turbotax' ? 'TurboTax' : n.co;
     return '<section class="ah-panel ah-panel--frame">' + header('work') +
-      '<div class="ah-card cs-hero">' +
-        '<a class="ah-btn ah-btn--ghost ah-btn--sm back" href="/#work"><span data-icon="arrow-right" style="transform:rotate(180deg)"></span>All work</a>' +
-        '<p class="ah-mono cs-label">' + w.co + ' · ' + w.role + ' · ' + w.dates + '</p>' +
-        '<h1 class="cs-title">' + w.head + '</h1><p class="cs-line">' + w.line + '</p>' +
+      '<div class="ah-card cs-hero cs-hero--split tile-' + w.tile + '"><div class="cs-hero__text">' +
+        '<div class="cs-meta"><a class="cs-back" href="/#work" aria-label="All case studies"><span data-icon="arrow-right" data-size="18"></span></a>' +
+        '<p class="ah-mono cs-label">' + w.co + ' · ' + w.role + ' · ' + w.dates + '</p></div>' +
+        '<h1 class="cs-title">' + w.head + '</h1><p class="cs-line">' + w.line + '</p></div>' +
+        '<div class="cs-visual cs-visual--' + w.id + '">' + HERO[w.id] + '</div>' +
       '</div></section>' +
-      '<div class="results" aria-label="Results">' + w.results.map(resultTile).join('') + '</div>' +
+      '<div class="results results--' + w.tile + '" aria-label="Results">' + w.results.map(resultTile).join('') + '</div>' +
       '<section class="ah-panel" aria-labelledby="p-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="p-h">' + SEO[w.id].problem + '</h2></div><div class="ah-card prose">' + w.problem + '</div></section>' +
       '<section class="ah-panel" aria-labelledby="d-h"><div class="ah-panel__head"><h2 class="ah-panel__title" id="d-h">' + SEO[w.id].did + '</h2></div>' +
         w.did.map(function (d) { return '<div class="ah-card section-card prose"><h3>' + d.h + '</h3>' + d.html + '</div>'; }).join('') + '</section>' +

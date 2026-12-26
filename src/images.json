@@ -199,6 +199,21 @@
    "src": "/assets/img/suffah-app-hero.webp",
    "w": 1200,
    "h": 750
+  },
+  "heroBoba": {
+   "src": "/assets/img/bobabud-bubble-tea-machine-closeup.webp",
+   "w": 480,
+   "h": 670
+  },
+  "heroMailer": {
+   "src": "/assets/img/hellofresh-voucher-card-10-free-meals.webp",
+   "w": 322,
+   "h": 449
+  },
+  "heroRippel": {
+   "src": "/assets/img/rippel-app-on-phone.webp",
+   "w": 345,
+   "h": 481
   }
  },
  "logos": {

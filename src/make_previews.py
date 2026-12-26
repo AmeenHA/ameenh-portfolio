@@ -25,7 +25,7 @@ def card(p):
     if p['kind'] == 'work': left = f'<div class="t" style="background:{COL[p["tile"]]}">{p["name"]}<div><b>{p["big"][0]}</b><small>{p["big"][1]}</small></div></div>'
     else: left = f'<img class="h" src="{uri(HERO[p["id"]])}">'
     return left + f'<div class="c"><h1>{p["head"]}</h1>{who}</div>'
-home = f'<div class="c"><h1 style="font-size:76px;max-width:980px">Growth marketer. I find the segment, test the message and fix the funnel.</h1>{who}</div>'
+home = f'<div class="c"><h1 style="font-size:66px;max-width:1020px">Growth marketer. I lifted HelloFresh Canada’s direct mail conversion 39% and TurboTax’s late-season filings 12%.</h1>{who}</div>'
 FAV = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0a0a0a"/><path d="M12 35 24 12l12 23M16.5 27.5h15" fill="none" stroke="#f7d24a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 os.makedirs(os.path.join(site, 'assets/og'), exist_ok=True)
 open(os.path.join(site, 'favicon.svg'), 'w').write(FAV)

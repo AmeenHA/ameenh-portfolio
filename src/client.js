@@ -58,6 +58,10 @@
     addEventListener('scroll', spy, { passive: true });
   }
 
+  // On phones the bottom menu stays hidden until the first scroll, so it never covers the opening.
+  var menu = function () { document.documentElement.classList.toggle('scrolled', scrollY > 160); };
+  addEventListener('scroll', menu, { passive: true }); menu();
+
   document.getElementById('copy-email').addEventListener('click', function () {
     var email = document.getElementById('email'), done = document.getElementById('copied');
     var show = function (msg) { done.textContent = msg; done.hidden = false; setTimeout(function () { done.hidden = true; }, 2000); };

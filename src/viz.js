@@ -407,7 +407,6 @@
   addTo(WORK, 'bobabud', 'Built an outbound funnel with no budget', V.bobaFunnel);
   addTo(WORK, 'bobabud', 'Designed the revenue model', V.bobaMoney);
   addTo(WORK, 'bobabud', 'Cleared compliance', V.bobaCompliance);
-  WORK.filter(function (w) { return w.id === 'bobabud'; })[0].problem += shot(BRAND.bobaMachine, 'The BobaBud machine: a white kiosk with a touchscreen menu and a pickup window holding a finished bubble tea', 'The BobaBud machine.', 'shot--machine');
   addTo(WORK, 'bobabud', 'Built an outbound funnel with no budget', shot(BRAND.bobaLanding, 'BobaBud landing page with the headline No lines. Zero baristas. Fresh boba in 60 seconds, a Partner with us button and the machine below', 'The BobaBud landing page.'));
   addTo(WORK, 'turbotax', 'Split the base into 9 segments', V.segMap);
   addTo(WORK, 'turbotax', 'Coordinated 2 agencies and 3 internal teams', '', function (h) { return h.replace('</p>', '</p>' + V.teams); });
@@ -424,7 +423,6 @@
   addTo(WORK, 'explorerhop', 'Tested every part of the email', V.ehTests);
   addTo(WORK, 'rippel', 'Ran 61 validation interviews', '', function () { return V.rippelSplit; });
   addTo(WORK, 'rippel', 'Turned interviews into launch momentum', V.rippelFlow);
-  WORK.filter(function (w) { return w.id === 'rippel'; })[0].problem += shot(BRAND.rippelApp, 'The Rippel app home screen on a phone, showing trending politicians, a Log a petition button and a post from a citizen', 'The Rippel app home screen.', 'shot--phone');
   addTo(WORK, 'gofleet', 'Extended the funnel from 3 stages to 5', V.gfFunnels);
   addTo(WORK, 'gofleet', 'Tested messaging, audience and timing', V.gfPersonas);
   addTo(PROJECTS, 'suffah', 'Who it\u2019s for', V.sfPersonas);
